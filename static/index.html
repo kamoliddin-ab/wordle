@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Wordle</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #6e7781;
+      --border: #d0d7de;
+      --border-active: #6e7781;
+      --green: #538d4e;
+      --yellow: #c9b458;
+      --gray: #787c7e;
+      --key-bg: #e4e6eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      user-select: none;
+    }
+
+    header {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .toast-area {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+    }
+
+    .toast {
+      background: var(--text);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .board {
+      display: grid;
+      grid-template-rows: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(5, 58px);
+      gap: 6px;
+    }
+
+    .tile {
+      width: 58px;
+      height: 58px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: transform 0.12s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .tile.filled {
+      border-color: var(--border-active);
+      transform: scale(1.04);
+    }
+
+    .tile.green, .key.green { background: var(--green); border-color: var(--green); color: #fff; }
+    .tile.yellow, .key.yellow { background: var(--yellow); border-color: var(--yellow); color: #fff; }
+    .tile.gray, .key.gray { background: var(--gray); border-color: var(--gray); color: #fff; }
+
+    .actions {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+    }
+
+    .share-btn {
+      display: none;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .share-btn.visible { display: inline-block; }
+
+    .keyboard {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .key {
+      height: 50px;
+      min-width: 32px;
+      flex: 1;
+      max-width: 44px;
+      border: none;
+      border-radius: 6px;
+      background: var(--key-bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .key.wide {
+      max-width: 68px;
+      flex: 1.5;
+      font-size: 0.75rem;
+    }
+
+    .key:active { opacity: 0.75; }
+
+    @media (max-width: 380px) {
+      .row { grid-template-columns: repeat(5, 50px); }
+      .tile { width: 50px; height: 50px; font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>WORDLE</h1>
+    <p id="date-label"></p>
+  </header>
+
+  <div class="toast-area">
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <main class="board" id="board"></main>
+
+  <div class="actions">
+    <button id="share-btn" class="share-btn">Copy Result</button>
+  </div>
+
+  <section class="keyboard" id="keyboard"></section>
+
+  <script>
+    const TODAY = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD in local time
+    const STORAGE_KEY = "daily_wordle_state_v1";
+    const KEY_ROWS = [
+      ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+      ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+      ["ENTER", "Z", "X", "C", "V", "B", "N", "M", "⌫"]
+    ];
+    const COLOR_RANK = { gray: 1, yellow: 2, green: 3 };
+
+    let state = {
+      date: TODAY,
+      guesses: [],
+      results: [],
+      status: "playing", // "playing" | "won" | "lost"
+      answer: null
+    };
+    let currentGuess = "";
+    let isSubmitting = false;
+
+    document.getElementById("date-label").textContent = TODAY;
+
+    // Build 6x5 board
+    const boardEl = document.getElementById("board");
+    for (let r = 0; r < 6; r++) {
+      const rowEl = document.createElement("div");
+      rowEl.className = "row";
+      for (let c = 0; c < 5; c++) {
+        const tileEl = document.createElement("div");
+        tileEl.className = "tile";
+        tileEl.id = `tile-${r}-${c}`;
+        rowEl.appendChild(tileEl);
+      }
+      boardEl.appendChild(rowEl);
+    }
+
+    // Build on-screen keyboard
+    const kbEl = document.getElementById("keyboard");
+    KEY_ROWS.forEach((row) => {
+      const rowEl = document.createElement("div");
+      rowEl.className = "kb-row";
+      row.forEach((label) => {
+        const btn = document.createElement("button");
+        btn.className = "key" + (label.length > 1 ? " wide" : "");
+        btn.textContent = label;
+        btn.dataset.key = label;
+        btn.addEventListener("click", () => handleKey(label));
+        rowEl.appendChild(btn);
+      });
+      kbEl.appendChild(rowEl);
+    });
+
+    function showToast(msg, persistent = false) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      if (!persistent) {
+        toast._timer = setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+    }
+
+    function updateKeyColor(letter, color) {
+      const btn = document.querySelector(`.key[data-key="${letter.toUpperCase()}"]`);
+      if (!btn) return;
+      const current = btn.dataset.color;
+      if (!current || COLOR_RANK[color] > COLOR_RANK[current]) {
+        btn.classList.remove("gray", "yellow", "green");
+        btn.classList.add(color);
+        btn.dataset.color = color;
+      }
+    }
+
+    function renderBoard() {
+      // Submitted rows
+      state.guesses.forEach((word, r) => {
+        const colors = state.results[r];
+        for (let c = 0; c < 5; c++) {
+          const tile = document.getElementById(`tile-${r}-${c}`);
+          tile.textContent = word[c];
+          tile.className = `tile ${colors[c]}`;
+          updateKeyColor(word[c], colors[c]);
+        }
+      });
+
+      // Active row
+      const activeRow = state.guesses.length;
+      if (activeRow < 6 && state.status === "playing") {
+        for (let c = 0; c < 5; c++) {
+          const tile = document.getElementById(`tile-${activeRow}-${c}`);
+          const ch = currentGuess[c] || "";
+          tile.textContent = ch;
+          tile.className = ch ? "tile filled" : "tile";
+        }
+      }
+
+      if (state.status !== "playing") {
+        document.getElementById("share-btn").classList.add("visible");
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.date === TODAY) {
+          state = saved;
+          renderBoard();
+          if (state.status === "won") {
+            showToast("Solved! Come back tomorrow.", true);
+          } else if (state.status === "lost") {
+            showToast(`Answer: ${state.answer.toUpperCase()}`, true);
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function submitGuess() {
+      if (currentGuess.length < 5) {
+        showToast("Not enough letters");
+        return;
+      }
+
+      isSubmitting = true;
+      try {
+        const res = await fetch("/api/guess", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            guess: currentGuess,
+            date: TODAY,
+            turn: state.guesses.length + 1
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.detail || "Invalid guess");
+          return;
+        }
+
+        state.guesses.push(currentGuess);
+        state.results.push(data.colors);
+        currentGuess = "";
+
+        if (data.won) {
+          state.status = "won";
+          state.answer = data.answer;
+          showToast("You got it!", true);
+        } else if (state.guesses.length >= 6) {
+          state.status = "lost";
+          state.answer = data.answer;
+          showToast(`Answer: ${data.answer.toUpperCase()}`, true);
+        }
+
+        saveState();
+        renderBoard();
+      } catch (_) {
+        showToast("Server error — check connection");
+      } finally {
+        isSubmitting = false;
+      }
+    }
+
+    function handleKey(key) {
+      if (state.status !== "playing" || isSubmitting) return;
+
+      if (key === "ENTER") {
+        submitGuess();
+      } else if (key === "⌫" || key === "BACKSPACE") {
+        currentGuess = currentGuess.slice(0, -1);
+        renderBoard();
+      } else if (/^[A-Z]$/.test(key) && currentGuess.length < 5) {
+        currentGuess += key.toLowerCase();
+        renderBoard();
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      handleKey(e.key.toUpperCase());
+    });
+
+    document.getElementById("share-btn").addEventListener("click", async () => {
+      const emojiMap = { green: "🟩", yellow: "🟨", gray: "⬛" };
+      const score = state.status === "won" ? state.guesses.length : "X";
+      const grid = state.results
+        .map((row) => row.map((c) => emojiMap[c]).join(""))
+        .join("\n");
+      const text = `Wordle ${TODAY} ${score}/6\n\n${grid}`;
+      await navigator.clipboard.writeText(text);
+      showToast("Copied to clipboard!");
+    });
+
+    loadState();
+  </script>
+</body>
+</html>
