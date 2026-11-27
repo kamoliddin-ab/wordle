@@ -22,23 +22,34 @@ app = FastAPI()
 
 class GuessRequest(BaseModel):
     guess: str
-    date: str
+    mode: str = "daily"
+    date: str | None = None
+    seed: str | None = None
     turn: int
 
 
-def get_daily_answer(date_str: str) -> str:
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_str):
-        raise HTTPException(status_code=400, detail="Invalid date format.")
+def get_target_answer(payload: GuessRequest) -> str:
+    if payload.mode == "daily":
+        if not payload.date or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", payload.date):
+            raise HTTPException(status_code=400, detail="Invalid date format.")
 
-    client_date = datetime.strptime(date_str, "%Y-%m-%d").date()
-    utc_today = datetime.now(timezone.utc).date()
+        client_date = datetime.strptime(payload.date, "%Y-%m-%d").date()
+        utc_today = datetime.now(timezone.utc).date()
 
-    # Allow +/- 1 day to respect local timezones while blocking future-date spoilers
-    if abs((client_date - utc_today).days) > 1:
-        raise HTTPException(status_code=400, detail="Date out of range.")
+        if abs((client_date - utc_today).days) > 1:
+            raise HTTPException(status_code=400, detail="Date out of range.")
 
-    rng = random.Random(f"daily-wordle-{date_str}")
-    return rng.choice(ANSWERS)
+        rng = random.Random(f"daily-wordle-{payload.date}")
+        return rng.choice(ANSWERS)
+
+    if payload.mode == "free":
+        if not payload.seed or len(payload.seed) > 64:
+            raise HTTPException(status_code=400, detail="Invalid free-play seed.")
+
+        rng = random.Random(f"free-wordle-{payload.seed}")
+        return rng.choice(ANSWERS)
+
+    raise HTTPException(status_code=400, detail="Invalid game mode.")
 
 
 def evaluate_guess(answer: str, guess: str) -> list[str]:
@@ -81,7 +92,7 @@ def check_guess(payload: GuessRequest):
             detail=f"{guess.upper()} is not in the word list.",
         )
 
-    answer = get_daily_answer(payload.date)
+    answer = get_target_answer(payload)
     colors = evaluate_guess(answer, guess)
     won = guess == answer
     game_over = won or payload.turn >= 6

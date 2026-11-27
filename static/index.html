@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Wordle</title>
+  <title>Wordle</title>
   <style>
     :root {
       --bg: #f8f7f4;
@@ -47,10 +47,37 @@
       font-weight: 700;
     }
 
-    header p {
-      font-size: 0.8rem;
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--key-bg);
+      padding: 3px;
+      border-radius: 8px;
+      margin-top: 8px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
       color: var(--muted);
-      margin-top: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    header p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
     }
 
     .toast-area {
@@ -115,22 +142,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 10px;
       margin: 10px 0;
     }
 
-    .share-btn {
+    .action-btn {
       display: none;
-      background: var(--green);
-      color: #fff;
       border: none;
-      padding: 9px 18px;
+      padding: 9px 16px;
       border-radius: 6px;
-      font-size: 0.9rem;
+      font-size: 0.875rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .share-btn.visible { display: inline-block; }
+    .action-btn.visible { display: inline-block; }
+    .action-btn.primary { background: var(--green); color: #fff; }
+    .action-btn.secondary { background: var(--key-bg); color: var(--text); }
+    .action-btn:active { opacity: 0.8; }
 
     .keyboard {
       width: 100%;
@@ -180,7 +209,11 @@
 <body>
   <header>
     <h1>WORDLE</h1>
-    <p id="date-label"></p>
+    <div class="mode-tabs">
+      <button id="tab-daily" class="mode-btn active">Daily</button>
+      <button id="tab-free" class="mode-btn">Free Play</button>
+    </div>
+    <p id="subtitle"></p>
   </header>
 
   <div class="toast-area">
@@ -190,14 +223,18 @@
   <main class="board" id="board"></main>
 
   <div class="actions">
-    <button id="share-btn" class="share-btn">Copy Result</button>
+    <button id="new-word-btn" class="action-btn secondary">New Word</button>
+    <button id="share-btn" class="action-btn primary">Copy Result</button>
   </div>
 
   <section class="keyboard" id="keyboard"></section>
 
   <script>
-    const TODAY = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD in local time
-    const STORAGE_KEY = "daily_wordle_state_v1";
+    const TODAY = new Date().toLocaleDateString("en-CA");
+    const STORAGE_KEYS = {
+      daily: "daily_wordle_state_v1",
+      free: "free_wordle_state_v1"
+    };
     const KEY_ROWS = [
       ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
       ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
@@ -205,17 +242,28 @@
     ];
     const COLOR_RANK = { gray: 1, yellow: 2, green: 3 };
 
-    let state = {
-      date: TODAY,
-      guesses: [],
-      results: [],
-      status: "playing", // "playing" | "won" | "lost"
-      answer: null
+    function makeSeed() {
+      return Math.random().toString(36).slice(2) + Date.now().toString(36);
+    }
+
+    function createEmptyState(mode) {
+      return {
+        date: mode === "daily" ? TODAY : null,
+        seed: mode === "free" ? makeSeed() : null,
+        guesses: [],
+        results: [],
+        status: "playing",
+        answer: null
+      };
+    }
+
+    let activeMode = "daily";
+    let states = {
+      daily: createEmptyState("daily"),
+      free: createEmptyState("free")
     };
     let currentGuess = "";
     let isSubmitting = false;
-
-    document.getElementById("date-label").textContent = TODAY;
 
     // Build 6x5 board
     const boardEl = document.getElementById("board");
@@ -257,6 +305,12 @@
       }
     }
 
+    function hideToast() {
+      const toast = document.getElementById("toast");
+      clearTimeout(toast._timer);
+      toast.classList.remove("show");
+    }
+
     function updateKeyColor(letter, color) {
       const btn = document.querySelector(`.key[data-key="${letter.toUpperCase()}"]`);
       if (!btn) return;
@@ -269,9 +323,32 @@
     }
 
     function renderBoard() {
-      // Submitted rows
-      state.guesses.forEach((word, r) => {
-        const colors = state.results[r];
+      const st = states[activeMode];
+
+      // Update header tabs & subtitle
+      document.getElementById("tab-daily").classList.toggle("active", activeMode === "daily");
+      document.getElementById("tab-free").classList.toggle("active", activeMode === "free");
+      document.getElementById("subtitle").textContent =
+        activeMode === "daily" ? TODAY : "Unlimited practice";
+
+      // Reset board tiles
+      for (let r = 0; r < 6; r++) {
+        for (let c = 0; c < 5; c++) {
+          const tile = document.getElementById(`tile-${r}-${c}`);
+          tile.textContent = "";
+          tile.className = "tile";
+        }
+      }
+
+      // Reset keyboard colors
+      document.querySelectorAll(".key").forEach((btn) => {
+        btn.classList.remove("gray", "yellow", "green");
+        delete btn.dataset.color;
+      });
+
+      // Render submitted guesses
+      st.guesses.forEach((word, r) => {
+        const colors = st.results[r];
         for (let c = 0; c < 5; c++) {
           const tile = document.getElementById(`tile-${r}-${c}`);
           tile.textContent = word[c];
@@ -280,9 +357,9 @@
         }
       });
 
-      // Active row
-      const activeRow = state.guesses.length;
-      if (activeRow < 6 && state.status === "playing") {
+      // Render active input row
+      const activeRow = st.guesses.length;
+      if (activeRow < 6 && st.status === "playing") {
         for (let c = 0; c < 5; c++) {
           const tile = document.getElementById(`tile-${activeRow}-${c}`);
           const ch = currentGuess[c] || "";
@@ -291,31 +368,66 @@
         }
       }
 
-      if (state.status !== "playing") {
-        document.getElementById("share-btn").classList.add("visible");
+      // Toggle action buttons
+      document.getElementById("share-btn").classList.toggle("visible", st.status !== "playing");
+      document.getElementById("new-word-btn").classList.toggle("visible", activeMode === "free");
+    }
+
+    function syncEndBanner() {
+      const st = states[activeMode];
+      if (st.status === "won") {
+        showToast(activeMode === "daily" ? "Solved! Come back tomorrow." : "You got it!", true);
+      } else if (st.status === "lost") {
+        showToast(`Answer: ${st.answer.toUpperCase()}`, true);
+      } else {
+        hideToast();
       }
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveState(mode) {
+      localStorage.setItem(STORAGE_KEYS[mode], JSON.stringify(states[mode]));
     }
 
-    function loadState() {
+    function loadStates() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved && saved.date === TODAY) {
-          state = saved;
-          renderBoard();
-          if (state.status === "won") {
-            showToast("Solved! Come back tomorrow.", true);
-          } else if (state.status === "lost") {
-            showToast(`Answer: ${state.answer.toUpperCase()}`, true);
-          }
+        const savedDaily = JSON.parse(localStorage.getItem(STORAGE_KEYS.daily));
+        if (savedDaily && savedDaily.date === TODAY) {
+          states.daily = savedDaily;
         }
       } catch (_) {}
+
+      try {
+        const savedFree = JSON.parse(localStorage.getItem(STORAGE_KEYS.free));
+        if (savedFree && savedFree.seed) {
+          states.free = savedFree;
+        }
+      } catch (_) {}
+
+      renderBoard();
+      syncEndBanner();
+    }
+
+    function switchMode(mode) {
+      if (isSubmitting || activeMode === mode) return;
+      activeMode = mode;
+      currentGuess = "";
+      renderBoard();
+      syncEndBanner();
+    }
+
+    function startNewFreeGame() {
+      if (isSubmitting) return;
+      states.free = createEmptyState("free");
+      currentGuess = "";
+      saveState("free");
+      renderBoard();
+      showToast("New word ready");
     }
 
     async function submitGuess() {
+      const mode = activeMode;
+      const st = states[mode];
+
       if (currentGuess.length < 5) {
         showToast("Not enough letters");
         return;
@@ -328,8 +440,10 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             guess: currentGuess,
-            date: TODAY,
-            turn: state.guesses.length + 1
+            mode: mode,
+            date: mode === "daily" ? TODAY : null,
+            seed: mode === "free" ? st.seed : null,
+            turn: st.guesses.length + 1
           })
         });
 
@@ -339,22 +453,21 @@
           return;
         }
 
-        state.guesses.push(currentGuess);
-        state.results.push(data.colors);
+        st.guesses.push(currentGuess);
+        st.results.push(data.colors);
         currentGuess = "";
 
         if (data.won) {
-          state.status = "won";
-          state.answer = data.answer;
-          showToast("You got it!", true);
-        } else if (state.guesses.length >= 6) {
-          state.status = "lost";
-          state.answer = data.answer;
-          showToast(`Answer: ${data.answer.toUpperCase()}`, true);
+          st.status = "won";
+          st.answer = data.answer;
+        } else if (st.guesses.length >= 6) {
+          st.status = "lost";
+          st.answer = data.answer;
         }
 
-        saveState();
+        saveState(mode);
         renderBoard();
+        syncEndBanner();
       } catch (_) {
         showToast("Server error — check connection");
       } finally {
@@ -363,7 +476,8 @@
     }
 
     function handleKey(key) {
-      if (state.status !== "playing" || isSubmitting) return;
+      const st = states[activeMode];
+      if (st.status !== "playing" || isSubmitting) return;
 
       if (key === "ENTER") {
         submitGuess();
@@ -376,23 +490,29 @@
       }
     }
 
+    document.getElementById("tab-daily").addEventListener("click", () => switchMode("daily"));
+    document.getElementById("tab-free").addEventListener("click", () => switchMode("free"));
+    document.getElementById("new-word-btn").addEventListener("click", startNewFreeGame);
+
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       handleKey(e.key.toUpperCase());
     });
 
     document.getElementById("share-btn").addEventListener("click", async () => {
+      const st = states[activeMode];
       const emojiMap = { green: "🟩", yellow: "🟨", gray: "⬛" };
-      const score = state.status === "won" ? state.guesses.length : "X";
-      const grid = state.results
+      const score = st.status === "won" ? st.guesses.length : "X";
+      const label = activeMode === "daily" ? TODAY : "(Free Play)";
+      const grid = st.results
         .map((row) => row.map((c) => emojiMap[c]).join(""))
         .join("\n");
-      const text = `Wordle ${TODAY} ${score}/6\n\n${grid}`;
+      const text = `Wordle ${label} ${score}/6\n\n${grid}`;
       await navigator.clipboard.writeText(text);
       showToast("Copied to clipboard!");
     });
 
-    loadState();
+    loadStates();
   </script>
 </body>
 </html>
