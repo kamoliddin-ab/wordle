@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wordle</title>
   <style>
+    /* =====================================================================
+       1. PAPER — DEFAULT MINIMALISTIC THEME (No float, no shine, flat & clean)
+       ===================================================================== */
     :root, [data-theme="paper"] {
       --bg: #f8f7f4;
+      --bg-image: none;
       --surface: #ffffff;
       --text: #1f2328;
       --muted: #6e7781;
@@ -18,119 +22,192 @@
       --key-bg: #e4e6eb;
       --toast-bg: #1f2328;
       --toast-text: #ffffff;
-      --tile-shadow: rgba(31, 35, 40, 0.12);
+      --tile-radius: 4px;
+      --tile-shadow: none;
+      --tile-revealed-shadow: none;
+      --tile-shine: 0;
+      --idle-anim: none;
+      --pop-anim: minimalPop 0.14s ease-out;
+      --flip-anim: minimalFlip 0.4s ease-in-out both;
     }
 
-    /* Fixed Midnight: distinct separation between dark bg (#0f1117), unplayed keys (#252a37), and revealed gray (#5e667a) */
+    /* =====================================================================
+       2. MIDNIGHT — Starry Night Sky, Lunar Float, Glass Harp Chimes
+       ===================================================================== */
     [data-theme="midnight"] {
-      --bg: #0f1117;
-      --surface: #181b24;
-      --text: #f1f3f8;
-      --muted: #939cb0;
-      --border: #2e3444;
-      --border-active: #8d97b0;
+      --bg: #0c101a;
+      --bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cdefs%3E%3CradialGradient id='g' cx='82%25' cy='16%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23233254' stop-opacity='0.55'/%3E%3Cstop offset='100%25' stop-color='%230c101a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='600' height='600' fill='url(%23g)'/%3E%3Cpath d='M495 72a34 34 0 1 0 38 48 27 27 0 1 1-38-48z' fill='%23dbeafe' opacity='0.22'/%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='70' cy='90' r='1.4' opacity='0.5'/%3E%3Ccircle cx='145' cy='55' r='1' opacity='0.35'/%3E%3Ccircle cx='220' cy='130' r='1.6' opacity='0.55'/%3E%3Ccircle cx='310' cy='70' r='1.1' opacity='0.4'/%3E%3Ccircle cx='390' cy='150' r='1.5' opacity='0.45'/%3E%3Ccircle cx='540' cy='190' r='1.2' opacity='0.4'/%3E%3Ccircle cx='95' cy='260' r='1.3' opacity='0.35'/%3E%3Ccircle cx='185' cy='340' r='1.7' opacity='0.5'/%3E%3Ccircle cx='460' cy='310' r='1.4' opacity='0.4'/%3E%3Ccircle cx='520' cy='430' r='1.6' opacity='0.45'/%3E%3Ccircle cx='120' cy='490' r='1.5' opacity='0.45'/%3E%3Ccircle cx='290' cy='520' r='1.2' opacity='0.35'/%3E%3Ccircle cx='410' cy='545' r='1.8' opacity='0.5'/%3E%3C/g%3E%3Cpath d='M70 90 L145 55 L220 130' stroke='%2393c5fd' stroke-width='0.6' opacity='0.14' fill='none'/%3E%3C/svg%3E");
+      --surface: rgba(23, 29, 44, 0.88);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --border-active: #93c5fd;
       --green: #4ea854;
       --yellow: #d9a836;
-      --gray: #5e667a;
-      --key-bg: #252a37;
-      --toast-bg: #f1f3f8;
-      --toast-text: #0f1117;
-      --tile-shadow: rgba(0, 0, 0, 0.5);
+      --gray: #5e687d;
+      --key-bg: rgba(36, 44, 66, 0.92);
+      --toast-bg: #f1f5f9;
+      --toast-text: #0c101a;
+      --tile-radius: 9px;
+      --tile-shadow: 0 4px 0 #1e293b, 0 8px 18px rgba(0, 0, 0, 0.5);
+      --tile-revealed-shadow: 0 4px 0 rgba(0, 0, 0, 0.4), 0 0 14px rgba(147, 197, 253, 0.16);
+      --tile-shine: 1;
+      --idle-anim: lunarFloat 4.6s ease-in-out infinite;
+      --pop-anim: balatroPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --flip-anim: balatroFlip 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
+    /* =====================================================================
+       3. SEPIA — Vintage Topographic Parchment, Typewriter Clacks
+       ===================================================================== */
     [data-theme="sepia"] {
-      --bg: #f3ebd9;
-      --surface: #fbf6ea;
-      --text: #3a3026;
-      --muted: #7a6b5b;
-      --border: #d6c8b0;
-      --border-active: #7a6b5b;
+      --bg: #f2e8d5;
+      --bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500' viewBox='0 0 500 500'%3E%3Cg fill='none' stroke='%238c7355' stroke-width='1' opacity='0.16'%3E%3Cpath d='M-40 120 Q 110 60 240 130 T 540 110'/%3E%3Cpath d='M-40 155 Q 120 95 250 165 T 540 145'/%3E%3Cpath d='M-40 190 Q 130 130 260 200 T 540 180'/%3E%3Cpath d='M-40 340 Q 150 280 290 360 T 540 330'/%3E%3Cpath d='M-40 380 Q 160 320 300 400 T 540 370'/%3E%3Ccircle cx='420' cy='85' r='36'/%3E%3Ccircle cx='420' cy='85' r='24'/%3E%3Cpath d='M420 40 L420 130 M375 85 L465 85'/%3E%3C/g%3E%3C/svg%3E");
+      --surface: rgba(252, 247, 236, 0.92);
+      --text: #3a2e22;
+      --muted: #7a6855;
+      --border: #cbbba0;
+      --border-active: #6e5842;
       --green: #4c7c54;
       --yellow: #c58b2a;
-      --gray: #8a7f72;
-      --key-bg: #e5d9c3;
-      --toast-bg: #3a3026;
-      --toast-text: #fbf6ea;
-      --tile-shadow: rgba(58, 48, 38, 0.16);
+      --gray: #877b6d;
+      --key-bg: #e4d6bc;
+      --toast-bg: #3a2e22;
+      --toast-text: #fcf7ec;
+      --tile-radius: 6px;
+      --tile-shadow: 0 3px 0 #cbbba0, 0 5px 10px rgba(58, 46, 34, 0.14);
+      --tile-revealed-shadow: 0 3px 0 rgba(58, 46, 34, 0.25), 0 5px 10px rgba(58, 46, 34, 0.14);
+      --tile-shine: 0.65;
+      --idle-anim: sepiaSway 4.4s ease-in-out infinite;
+      --pop-anim: stampPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      --flip-anim: balatroFlip 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
+    /* =====================================================================
+       4. WAVE — Prussian Blue Ocean Crests & Mountain Peak, Rolling Wave Motion
+       ===================================================================== */
     [data-theme="wave"] {
-      --bg: #edf2f6;
-      --surface: #ffffff;
-      --text: #16263b;
-      --muted: #5c7089;
-      --border: #c5d3e0;
-      --border-active: #3a5a7c;
+      --bg: #e6eff5;
+      --bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='630' cy='140' r='54' fill='%23d9822b' opacity='0.16'/%3E%3Cpath d='M450 470 L565 315 L680 470 Z' fill='%231d5b79' opacity='0.13'/%3E%3Cpath d='M532 359 L565 315 L598 359 L580 350 L565 362 L550 350 Z' fill='%23ffffff' opacity='0.55'/%3E%3Cpath d='M0 470 Q 110 410 220 465 T 440 460 T 660 465 T 800 450 L800 600 L0 600 Z' fill='%231d5b79' opacity='0.16'/%3E%3Cpath d='M0 515 Q 140 465 280 515 T 560 510 T 800 505 L800 600 L0 600 Z' fill='%23163d54' opacity='0.22'/%3E%3Cpath d='M85 452 Q 115 425 140 445' stroke='%23ffffff' stroke-width='3' fill='none' opacity='0.45' stroke-linecap='round'/%3E%3Cpath d='M330 448 Q 360 422 385 442' stroke='%23ffffff' stroke-width='3' fill='none' opacity='0.45' stroke-linecap='round'/%3E%3C/svg%3E");
+      --surface: rgba(255, 255, 255, 0.92);
+      --text: #14263b;
+      --muted: #526982;
+      --border: #bdd0e0;
+      --border-active: #1d5b79;
       --green: #1d5b79;
       --yellow: #d9822b;
-      --gray: #7b8a99;
-      --key-bg: #dce5ee;
-      --toast-bg: #16263b;
+      --gray: #758696;
+      --key-bg: #d6e2ec;
+      --toast-bg: #14263b;
       --toast-text: #ffffff;
-      --tile-shadow: rgba(22, 38, 59, 0.14);
+      --tile-radius: 8px;
+      --tile-shadow: 0 3px 0 #bdd0e0, 0 6px 12px rgba(20, 38, 59, 0.12);
+      --tile-revealed-shadow: 0 3px 0 rgba(20, 38, 59, 0.25), 0 6px 12px rgba(20, 38, 59, 0.14);
+      --tile-shine: 1;
+      --idle-anim: waveRoll 3.2s ease-in-out infinite;
+      --pop-anim: balatroPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --flip-anim: balatroFlip 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
-    /* Vibrant Theme 1: Synthwave */
+    /* =====================================================================
+       5. SYNTHWAVE — Retro Neon Horizon Grid, Electric Pulse, 8-Bit Blips
+       ===================================================================== */
     [data-theme="synthwave"] {
-      --bg: #16102b;
-      --surface: #211842;
-      --text: #f7f2ff;
-      --muted: #a698cc;
-      --border: #3a2c6b;
-      --border-active: #c084fc;
+      --bg: #140c26;
+      --bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='sun' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%23ec4899' stop-opacity='0.28'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='400' cy='390' r='125' fill='url(%23sun)'/%3E%3Cg stroke='%23140c26' stroke-width='5'%3E%3Cline x1='260' y1='380' x2='540' y2='380'/%3E%3Cline x1='260' y1='405' x2='540' y2='405'/%3E%3Cline x1='260' y1='430' x2='540' y2='430'/%3E%3Cline x1='260' y1='455' x2='540' y2='455'/%3E%3C/g%3E%3Crect x='0' y='440' width='800' height='160' fill='%23140c26' opacity='0.88'/%3E%3Cg stroke='%23c084fc' stroke-width='1.1' opacity='0.26'%3E%3Cline x1='0' y1='440' x2='800' y2='440'/%3E%3Cline x1='0' y1='468' x2='800' y2='468'/%3E%3Cline x1='0' y1='505' x2='800' y2='505'/%3E%3Cline x1='0' y1='552' x2='800' y2='552'/%3E%3Cline x1='400' y1='440' x2='400' y2='600'/%3E%3Cline x1='320' y1='440' x2='160' y2='600'/%3E%3Cline x1='480' y1='440' x2='640' y2='600'/%3E%3Cline x1='240' y1='440' x2='-60' y2='600'/%3E%3Cline x1='560' y1='440' x2='860' y2='600'/%3E%3C/g%3E%3C/svg%3E");
+      --surface: rgba(31, 20, 62, 0.88);
+      --text: #faf5ff;
+      --muted: #b4a2db;
+      --border: #483285;
+      --border-active: #e879f9;
       --green: #10b981;
       --yellow: #f59e0b;
-      --gray: #574c7d;
-      --key-bg: #2d2159;
-      --toast-bg: #f43f5e;
+      --gray: #594b82;
+      --key-bg: rgba(45, 30, 88, 0.92);
+      --toast-bg: #ec4899;
       --toast-text: #ffffff;
-      --tile-shadow: rgba(8, 4, 20, 0.55);
+      --tile-radius: 7px;
+      --tile-shadow: 0 3px 0 #3b2473, 0 0 14px rgba(232, 121, 249, 0.16);
+      --tile-revealed-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), 0 0 16px rgba(16, 185, 129, 0.25);
+      --tile-shine: 1;
+      --idle-anim: neonHover 2.6s ease-in-out infinite;
+      --pop-anim: cyberPop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --flip-anim: balatroFlip 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
-    /* Vibrant Theme 2: Sunset */
+    /* =====================================================================
+       6. SUNSET — Desert Ridge Silhouettes & Golden Sun, Warm Buoyant Drift
+       ===================================================================== */
     [data-theme="sunset"] {
-      --bg: #fff2ea;
-      --surface: #ffffff;
-      --text: #2d1b18;
-      --muted: #856660;
-      --border: #f0cfc0;
-      --border-active: #d97757;
+      --bg: #ffefe4;
+      --bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fff6ef'/%3E%3Cstop offset='100%25' stop-color='%23ffd8be'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23sky)'/%3E%3Ccircle cx='400' cy='380' r='95' fill='%23fb923c' opacity='0.24'/%3E%3Cpath d='M0 465 L140 395 L290 455 L460 385 L640 450 L800 400 L800 600 L0 600 Z' fill='%23ea580c' opacity='0.14'/%3E%3Cpath d='M0 510 Q 210 465 410 515 T 800 495 L800 600 L0 600 Z' fill='%239a3412' opacity='0.18'/%3E%3C/svg%3E");
+      --surface: rgba(255, 255, 255, 0.9);
+      --text: #2e1914;
+      --muted: #87635a;
+      --border: #ecc8b6;
+      --border-active: #ea580c;
       --green: #0d9488;
       --yellow: #f97316;
-      --gray: #7c6f6c;
-      --key-bg: #ffe0cf;
-      --toast-bg: #2d1b18;
-      --toast-text: #fff2ea;
-      --tile-shadow: rgba(180, 83, 60, 0.14);
+      --gray: #7d6d68;
+      --key-bg: #ffdec9;
+      --toast-bg: #2e1914;
+      --toast-text: #ffefe4;
+      --tile-radius: 10px;
+      --tile-shadow: 0 3px 0 #ecc8b6, 0 6px 12px rgba(154, 52, 18, 0.12);
+      --tile-revealed-shadow: 0 3px 0 rgba(154, 52, 18, 0.24), 0 6px 12px rgba(154, 52, 18, 0.14);
+      --tile-shine: 1;
+      --idle-anim: sunsetDrift 4s ease-in-out infinite;
+      --pop-anim: balatroPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --flip-anim: balatroFlip 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
-    /* Vibrant Theme 3: Berry */
+    /* =====================================================================
+       7. BERRY — Velvet Diamond Arcade, Bouncy Rubber-Band Spring, Bubble Pop SFX
+       ===================================================================== */
     [data-theme="berry"] {
-      --bg: #231123;
-      --surface: #301830;
+      --bg: #220f24;
+      --bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23e879f9' stroke-width='1.1' opacity='0.13'%3E%3Cpolygon points='120,25 165,70 120,115 75,70'/%3E%3Cpolygon points='120,125 165,170 120,215 75,170'/%3E%3Cpolygon points='45,100 65,120 45,140 25,120'/%3E%3Cpolygon points='195,100 215,120 195,140 175,120'/%3E%3C/g%3E%3Cg fill='%23facc15' opacity='0.22'%3E%3Ccircle cx='120' cy='70' r='2'/%3E%3Ccircle cx='120' cy='170' r='2'/%3E%3Ccircle cx='45' cy='120' r='1.6'/%3E%3Ccircle cx='195' cy='120' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+      --surface: rgba(48, 22, 50, 0.9);
       --text: #fdf2f8;
-      --muted: #c49bc0;
-      --border: #4d294d;
-      --border-active: #e879f9;
+      --muted: #cca0c8;
+      --border: #572b59;
+      --border-active: #f472b6;
       --green: #22c55e;
       --yellow: #eab308;
-      --gray: #6e546e;
-      --key-bg: #3e203e;
+      --gray: #705373;
+      --key-bg: rgba(66, 31, 68, 0.92);
       --toast-bg: #fdf2f8;
-      --toast-text: #231123;
-      --tile-shadow: rgba(12, 4, 12, 0.5);
+      --toast-text: #220f24;
+      --tile-radius: 12px;
+      --tile-shadow: 0 4px 0 #421f44, 0 7px 14px rgba(0, 0, 0, 0.45);
+      --tile-revealed-shadow: 0 4px 0 rgba(0, 0, 0, 0.4), 0 7px 14px rgba(0, 0, 0, 0.45);
+      --tile-shine: 1;
+      --idle-anim: berryBounce 2.8s ease-in-out infinite;
+      --pop-anim: rubberPop 0.26s cubic-bezier(0.34, 1.75, 0.64, 1);
+      --flip-anim: balatroFlip 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100dvh;
       user-select: none;
       overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    [data-theme="sepia"] body,
+    [data-theme="berry"] body,
+    [data-theme="midnight"] body {
+      background-size: auto;
+      background-repeat: repeat;
     }
 
     .app-shell {
@@ -205,13 +282,15 @@
       font-size: 0.71rem;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    [data-theme]:not([data-theme="paper"]) .pill-btn {
       box-shadow: 0 2px 0 var(--border);
-      transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease;
     }
 
     .pill-btn:hover {
       background: var(--key-bg);
-      transform: translateY(-1px);
     }
 
     .pill-btn:active {
@@ -244,14 +323,13 @@
       padding: 5px 11px;
       border-radius: 6px;
       cursor: pointer;
-      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.15s ease;
+      transition: transform 0.12s ease, color 0.15s ease;
     }
 
     .mode-btn.active {
       background: var(--surface);
       color: var(--text);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
-      transform: scale(1.03);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     }
 
     .subtitle {
@@ -276,7 +354,7 @@
       font-weight: 700;
       opacity: 0;
       transform: translateY(4px) scale(0.95);
-      transition: opacity 0.15s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: opacity 0.15s ease, transform 0.18s ease;
     }
 
     .toast.show {
@@ -293,7 +371,6 @@
       border-radius: 10px;
       padding: 12px;
       margin-bottom: 10px;
-      box-shadow: 0 3px 0 var(--border);
     }
 
     .lobby-panel.visible { display: block; }
@@ -336,12 +413,11 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .btn-primary { background: var(--green); color: #fff; }
     .btn-secondary { background: var(--key-bg); color: var(--text); }
-    .btn:active { transform: scale(0.95); }
+    .btn:active { opacity: 0.85; }
 
     .lobby-header {
       display: flex;
@@ -406,7 +482,9 @@
     .mini-dot.yellow { background: var(--yellow); }
     .mini-dot.gray { background: var(--gray); }
 
-    /* Balatro-Inspired Board & Card Tiles */
+    /* =====================================================================
+       BOARD & THEME-AWARE TILE ANIMATIONS
+       ===================================================================== */
     .board-wrap {
       position: relative;
       display: flex;
@@ -436,7 +514,7 @@
     .tile-slot {
       width: 54px;
       height: 54px;
-      animation: balatroIdle 3.8s ease-in-out infinite;
+      animation: var(--idle-anim);
       animation-delay: var(--idle-delay, 0s);
     }
 
@@ -446,8 +524,8 @@
       height: 100%;
       background: var(--surface);
       border: 2px solid var(--border);
-      border-radius: 8px;
-      box-shadow: 0 3px 0 var(--border), 0 5px 10px var(--tile-shadow);
+      border-radius: var(--tile-radius);
+      box-shadow: var(--tile-shadow);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -458,41 +536,42 @@
       transform-style: preserve-3d;
       transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
                   box-shadow 0.16s ease,
-                  border-color 0.2s ease;
+                  border-color 0.2s ease,
+                  border-radius 0.25s ease;
     }
 
+    /* Glossy sheen only on non-minimal themes (--tile-shine: 0 on Paper) */
     .tile.green::after,
     .tile.yellow::after,
     .tile.gray::after {
       content: "";
       position: absolute;
       inset: 0;
+      opacity: var(--tile-shine);
       background: linear-gradient(
         125deg,
-        rgba(255, 255, 255, 0.26) 0%,
+        rgba(255, 255, 255, 0.28) 0%,
         rgba(255, 255, 255, 0.06) 42%,
         rgba(255, 255, 255, 0) 60%
       );
       pointer-events: none;
     }
 
-    .tile:hover {
+    [data-theme]:not([data-theme="paper"]) .tile:hover {
       transform: translateY(-3px) rotateZ(-2deg) scale(1.06);
-      box-shadow: 0 6px 0 var(--border), 0 10px 16px var(--tile-shadow);
       z-index: 2;
     }
 
     .tile.filled {
       border-color: var(--border-active);
-      box-shadow: 0 3px 0 var(--border-active), 0 5px 10px var(--tile-shadow);
     }
 
     .tile.pop {
-      animation: balatroPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: var(--pop-anim);
     }
 
     .tile.reveal {
-      animation: balatroFlip 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      animation: var(--flip-anim);
       animation-delay: var(--flip-delay, 0ms);
     }
 
@@ -504,21 +583,21 @@
     .tile.green {
       background: var(--green);
       border-color: var(--green);
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28), 0 5px 12px var(--tile-shadow);
+      box-shadow: var(--tile-revealed-shadow);
       color: #fff;
     }
 
     .tile.yellow {
       background: var(--yellow);
       border-color: var(--yellow);
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28), 0 5px 12px var(--tile-shadow);
+      box-shadow: var(--tile-revealed-shadow);
       color: #fff;
     }
 
     .tile.gray {
       background: var(--gray);
       border-color: var(--gray);
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28), 0 5px 12px var(--tile-shadow);
+      box-shadow: var(--tile-revealed-shadow);
       color: #fff;
     }
 
@@ -539,7 +618,7 @@
       font-size: 1.25rem;
       font-weight: 900;
       letter-spacing: 0.06em;
-      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25), 0 12px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
       pointer-events: none;
       opacity: 0;
       z-index: 20;
@@ -549,15 +628,73 @@
       animation: balatroScoreBurst 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes balatroIdle {
-      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
-      50% { transform: translateY(-2px) rotate(0.8deg); }
+    /* Theme Idle Keyframes */
+    @keyframes lunarFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes sepiaSway {
+      0%, 100% { transform: rotate(-0.7deg) translateY(0px); }
+      50% { transform: rotate(0.7deg) translateY(-1.5px); }
+    }
+
+    @keyframes waveRoll {
+      0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+      50% { transform: translateY(-3.5px) rotate(1.2deg); }
+    }
+
+    @keyframes neonHover {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-2.5px) scale(1.015); }
+    }
+
+    @keyframes sunsetDrift {
+      0%, 100% { transform: translateY(0px) rotate(-0.5deg); }
+      50% { transform: translateY(-2.5px) rotate(0.5deg); }
+    }
+
+    @keyframes berryBounce {
+      0%, 100% { transform: translateY(0px) scale(1, 1) rotate(-1deg); }
+      40% { transform: translateY(-3.5px) scale(0.97, 1.03) rotate(1deg); }
+      75% { transform: translateY(0.5px) scale(1.02, 0.98) rotate(-0.5deg); }
+    }
+
+    /* Theme Pop Keyframes */
+    @keyframes minimalPop {
+      0% { transform: scale(0.92); }
+      60% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes minimalFlip {
+      0% { transform: rotateX(0deg); }
+      50% { transform: rotateX(90deg); }
+      100% { transform: rotateX(0deg); }
     }
 
     @keyframes balatroPop {
       0% { transform: scale(0.78) rotate(-4deg); }
       65% { transform: scale(1.14) rotate(2deg); }
       100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(1.22) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes cyberPop {
+      0% { transform: scale(0.72) skewX(-8deg); }
+      60% { transform: scale(1.15) skewX(4deg); }
+      100% { transform: scale(1) skewX(0deg); }
+    }
+
+    @keyframes rubberPop {
+      0% { transform: scale(0.7, 1.25); }
+      50% { transform: scale(1.18, 0.86); }
+      75% { transform: scale(0.95, 1.06); }
+      100% { transform: scale(1, 1); }
     }
 
     @keyframes balatroFlip {
@@ -606,8 +743,11 @@
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
-      transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.1s ease;
+    }
+
+    [data-theme]:not([data-theme="paper"]) .action-btn {
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
     }
 
     .action-btn:active {
@@ -641,25 +781,24 @@
       flex: 1;
       max-width: 44px;
       border: none;
-      border-radius: 7px;
+      border-radius: 6px;
       background: var(--key-bg);
       color: var(--text);
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.09s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+      transition: transform 0.09s ease, background-color 0.2s ease;
     }
 
-    .key:hover {
-      transform: translateY(-2px);
+    [data-theme]:not([data-theme="paper"]) .key {
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
     }
 
     .key:active {
-      transform: translateY(2px) scale(0.93);
+      transform: translateY(2px) scale(0.94);
       box-shadow: none;
     }
 
@@ -691,7 +830,6 @@
       max-width: 380px;
       padding: 18px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-      animation: balatroPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .modal-head {
@@ -827,7 +965,7 @@
 
   <script>
     /* =====================================================================
-       1. MULTI-TRACK PROCEDURAL SOUNDTRACK & TACTILE SFX (Web Audio API)
+       1. LOUDER MULTI-TRACK SOUNDTRACK & THEME-SPECIFIC SFX ENGINE
        ===================================================================== */
     const AUDIO_MODES = [
       { id: "all", label: "Audio: On" },
@@ -839,23 +977,23 @@
       {
         id: "waltz",
         name: "Velvet Waltz",
-        stepMs: 555, // ~108 BPM quarter-note waltz (3/4)
+        stepMs: 555,
         chords: [
-          { bass: 110.0, notes: [261.63, 329.63, 392.0, 493.88], bell: 659.25 }, // Am9
-          { bass: 87.31, notes: [261.63, 329.63, 349.23, 440.0], bell: 523.25 }, // Fmaj7
-          { bass: 73.42, notes: [220.0, 261.63, 329.63, 392.0], bell: 587.33 }, // Dm9
-          { bass: 82.41, notes: [207.65, 293.66, 329.63, 392.0], bell: 493.88 }  // E7#9
+          { bass: 110.0, notes: [261.63, 329.63, 392.0, 493.88], bell: 659.25 },
+          { bass: 87.31, notes: [261.63, 329.63, 349.23, 440.0], bell: 523.25 },
+          { bass: 73.42, notes: [220.0, 261.63, 329.63, 392.0], bell: 587.33 },
+          { bass: 82.41, notes: [207.65, 293.66, 329.63, 392.0], bell: 493.88 }
         ],
         playStep(step) {
           const bar = Math.floor(step / 3) % this.chords.length;
           const beat = step % 3;
           const c = this.chords[bar];
           if (beat === 0) {
-            playSynthVoice(c.bass, 1.3, 0.042, "sine", 420, 0, true);
-            playSynthVoice(c.bell, 1.1, 0.011, "sine", 1400, 0.04, true);
+            playVoice(c.bass, 1.35, 0.14, "sine", 460, 0, true, true);
+            playVoice(c.bell, 1.15, 0.045, "sine", 1600, 0.04, true, true);
           } else {
             c.notes.forEach((n, idx) => {
-              playSynthVoice(n, 0.55, 0.012, "triangle", 820, idx * 0.012, true);
+              playVoice(n, 0.58, 0.048, "triangle", 920, idx * 0.012, true, true);
             });
           }
         }
@@ -863,87 +1001,74 @@
       {
         id: "bossa",
         name: "Midnight Bossa",
-        stepMs: 242, // ~124 BPM 8th-note bossa nova groove (8 steps per bar)
+        stepMs: 242,
         chords: [
-          { root: 146.83, fifth: 220.0, notes: [261.63, 329.63, 349.23, 440.0], lead: 659.25 }, // Dm9
-          { root: 98.0, fifth: 146.83, notes: [246.94, 293.66, 349.23, 440.0], lead: 587.33 },  // G13
-          { root: 130.81, fifth: 196.0, notes: [246.94, 293.66, 329.63, 392.0], lead: 493.88 }, // Cmaj9
-          { root: 110.0, fifth: 164.81, notes: [261.63, 311.13, 392.0, 466.16], lead: 523.25 }  // A7b13
+          { root: 146.83, fifth: 220.0, notes: [261.63, 329.63, 349.23, 440.0], lead: 659.25 },
+          { root: 98.0, fifth: 146.83, notes: [246.94, 293.66, 349.23, 440.0], lead: 587.33 },
+          { root: 130.81, fifth: 196.0, notes: [246.94, 293.66, 329.63, 392.0], lead: 493.88 },
+          { root: 110.0, fifth: 164.81, notes: [261.63, 311.13, 392.0, 466.16], lead: 523.25 }
         ],
         playStep(step) {
           const bar = Math.floor(step / 8) % this.chords.length;
           const sub = step % 8;
           const c = this.chords[bar];
 
-          // Syncopated bossa bass
-          if (sub === 0 || sub === 3) playSynthVoice(c.root, 0.55, 0.04, "sine", 380);
-          if (sub === 4 || sub === 7) playSynthVoice(c.fifth, 0.35, 0.03, "sine", 420);
+          if (sub === 0 || sub === 3) playVoice(c.root, 0.55, 0.135, "sine", 420, 0, false, true);
+          if (sub === 4 || sub === 7) playVoice(c.fifth, 0.35, 0.105, "sine", 460, 0, false, true);
 
-          // Bossa clave chord stabs
           if (sub === 0 || sub === 3 || sub === 6) {
-            c.notes.forEach((n, i) => playSynthVoice(n, 0.28, 0.011, "triangle", 950, i * 0.008));
+            c.notes.forEach((n, i) => playVoice(n, 0.3, 0.045, "triangle", 1050, i * 0.008, false, true));
           }
-
-          // Sparse warm lead note
           if (sub === 2 || (sub === 5 && bar % 2 === 1)) {
-            playSynthVoice(c.lead, 0.45, 0.01, "sine", 1350);
+            playVoice(c.lead, 0.48, 0.042, "sine", 1500, 0, false, true);
           }
-
-          // Soft brushed hi-hat on 8ths
-          playBrushTick(sub % 2 === 0 ? 0.007 : 0.004);
+          playBrushTick(sub % 2 === 0 ? 0.026 : 0.015, true);
         }
       },
       {
         id: "arcade",
         name: "Cyber Arcade",
-        stepMs: 220, // ~136 BPM 8th-note driving synthwave arpeggio
+        stepMs: 220,
         chords: [
-          { bass: 82.41, arp: [329.63, 392.0, 493.88, 659.25, 493.88, 392.0, 493.88, 739.99] }, // Em9
-          { bass: 65.41, arp: [261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 392.0, 587.33] }, // Cmaj9
-          { bass: 73.42, arp: [293.66, 369.99, 440.0, 587.33, 440.0, 369.99, 440.0, 659.25] }, // D6/9
-          { bass: 61.74, arp: [246.94, 293.66, 369.99, 493.88, 369.99, 293.66, 369.99, 554.37] } // Bm7
+          { bass: 82.41, arp: [329.63, 392.0, 493.88, 659.25, 493.88, 392.0, 493.88, 739.99] },
+          { bass: 65.41, arp: [261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 392.0, 587.33] },
+          { bass: 73.42, arp: [293.66, 369.99, 440.0, 587.33, 440.0, 369.99, 440.0, 659.25] },
+          { bass: 61.74, arp: [246.94, 293.66, 369.99, 493.88, 369.99, 293.66, 369.99, 554.37] }
         ],
         playStep(step) {
           const bar = Math.floor(step / 8) % this.chords.length;
           const sub = step % 8;
           const c = this.chords[bar];
 
-          // Driving octave synth bass
           const bassFreq = sub % 2 === 0 ? c.bass : c.bass * 2;
-          playSynthVoice(bassFreq, 0.22, 0.032, "sawtooth", 440);
-
-          // Shimmering 8th-note arpeggio
-          playSynthVoice(c.arp[sub], 0.26, 0.016, "triangle", 1500);
-
-          if (sub % 2 === 1) playBrushTick(0.006);
+          playVoice(bassFreq, 0.22, 0.11, "sawtooth", 480, 0, false, true);
+          playVoice(c.arp[sub], 0.26, 0.062, "triangle", 1650, 0, false, true);
+          if (sub % 2 === 1) playBrushTick(0.022, true);
         }
       },
       {
         id: "ragtime",
         name: "Sunny Ragtime",
-        stepMs: 202, // ~148 BPM upbeat stride bounce
+        stepMs: 202,
         chords: [
-          { bass: 130.81, fifth: 196.0, notes: [329.63, 392.0, 440.0, 523.25], melody: [659.25, 587.33, 523.25, 659.25] }, // C6
-          { bass: 110.0, fifth: 164.81, notes: [277.18, 329.63, 392.0, 493.88], melody: [554.37, 659.25, 587.33, 493.88] }, // A9
-          { bass: 146.83, fifth: 220.0, notes: [349.23, 440.0, 523.25, 659.25], melody: [698.46, 659.25, 587.33, 523.25] }, // Dm9
-          { bass: 98.0, fifth: 146.83, notes: [293.66, 349.23, 440.0, 493.88], melody: [587.33, 659.25, 783.99, 587.33] }  // G13
+          { bass: 130.81, fifth: 196.0, notes: [329.63, 392.0, 440.0, 523.25], melody: [659.25, 587.33, 523.25, 659.25] },
+          { bass: 110.0, fifth: 164.81, notes: [277.18, 329.63, 392.0, 493.88], melody: [554.37, 659.25, 587.33, 493.88] },
+          { bass: 146.83, fifth: 220.0, notes: [349.23, 440.0, 523.25, 659.25], melody: [698.46, 659.25, 587.33, 523.25] },
+          { bass: 98.0, fifth: 146.83, notes: [293.66, 349.23, 440.0, 493.88], melody: [587.33, 659.25, 783.99, 587.33] }
         ],
         playStep(step) {
           const bar = Math.floor(step / 8) % this.chords.length;
           const sub = step % 8;
           const c = this.chords[bar];
 
-          // Stride left hand: bass on 0 & 4, bright chord on 2 & 6
-          if (sub === 0) playSynthVoice(c.bass, 0.25, 0.04, "triangle", 520);
-          else if (sub === 4) playSynthVoice(c.fifth, 0.25, 0.036, "triangle", 540);
+          if (sub === 0) playVoice(c.bass, 0.25, 0.135, "triangle", 560, 0, false, true);
+          else if (sub === 4) playVoice(c.fifth, 0.25, 0.12, "triangle", 580, 0, false, true);
           else if (sub === 2 || sub === 6) {
-            c.notes.forEach((n) => playSynthVoice(n, 0.18, 0.012, "triangle", 1300));
+            c.notes.forEach((n) => playVoice(n, 0.18, 0.048, "triangle", 1400, 0, false, true));
           }
-
-          // Syncopated ragtime right-hand melody
           if (sub === 1 || sub === 3 || sub === 5 || sub === 7) {
             const mNote = c.melody[Math.floor(sub / 2)];
-            playSynthVoice(mNote, 0.22, 0.015, "sine", 1900);
+            playVoice(mNote, 0.22, 0.06, "sine", 2100, 0, false, true);
           }
         }
       }
@@ -952,6 +1077,8 @@
     let audioMode = localStorage.getItem("wordle_audio") || "all";
     let currentTrackId = localStorage.getItem("wordle_track") || "waltz";
     let audioCtx = null;
+    let masterBus = null;
+    let musicBus = null;
     let noiseBuffer = null;
     let musicTimer = null;
     let musicStep = 0;
@@ -973,7 +1100,25 @@
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return null;
         audioCtx = new Ctx();
-        // Pre-build short noise buffer for soft brushed hi-hats
+
+        // Compressor + Master Gain for rich, loud, distortion-free sound
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(-16, audioCtx.currentTime);
+        comp.knee.setValueAtTime(12, audioCtx.currentTime);
+        comp.ratio.setValueAtTime(4, audioCtx.currentTime);
+        comp.attack.setValueAtTime(0.005, audioCtx.currentTime);
+        comp.release.setValueAtTime(0.15, audioCtx.currentTime);
+
+        masterBus = audioCtx.createGain();
+        masterBus.gain.setValueAtTime(1.55, audioCtx.currentTime);
+
+        musicBus = audioCtx.createGain();
+        musicBus.gain.setValueAtTime(1.25, audioCtx.currentTime);
+
+        musicBus.connect(comp);
+        comp.connect(masterBus);
+        masterBus.connect(audioCtx.destination);
+
         const len = Math.floor(audioCtx.sampleRate * 0.06);
         noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
         const data = noiseBuffer.getChannelData(0);
@@ -988,7 +1133,7 @@
       return audioCtx;
     }
 
-    function playBrushTick(volume = 0.006) {
+    function playBrushTick(volume = 0.02, isMusic = false) {
       if (!audioCtx || !noiseBuffer || audioCtx.state !== "running") return;
       const now = audioCtx.currentTime;
       const src = audioCtx.createBufferSource();
@@ -996,7 +1141,7 @@
 
       const filter = audioCtx.createBiquadFilter();
       filter.type = "highpass";
-      filter.frequency.setValueAtTime(5500, now);
+      filter.frequency.setValueAtTime(5200, now);
 
       const gain = audioCtx.createGain();
       gain.gain.setValueAtTime(volume, now);
@@ -1004,11 +1149,11 @@
 
       src.connect(filter);
       filter.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(isMusic && musicBus ? musicBus : masterBus || audioCtx.destination);
       src.start(now);
     }
 
-    function playSynthVoice(freq, duration, volume, type = "triangle", cutoff = 950, delay = 0, warble = false) {
+    function playVoice(freq, duration, volume, type = "triangle", cutoff = 950, delay = 0, warble = false, isMusic = false) {
       if (!audioCtx || audioCtx.state !== "running") return;
       const now = audioCtx.currentTime + delay;
 
@@ -1026,13 +1171,33 @@
       filter.frequency.setValueAtTime(cutoff, now);
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(volume, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.022);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       osc.connect(filter);
       filter.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(isMusic && musicBus ? musicBus : masterBus || audioCtx.destination);
 
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playPitchGlide(startFreq, endFreq, duration, volume, type = "sine", delay = 0) {
+      if (!audioCtx || audioCtx.state !== "running") return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(masterBus || audioCtx.destination);
       osc.start(now);
       osc.stop(now + duration + 0.02);
     }
@@ -1061,7 +1226,6 @@
       currentTrackId = next.id;
       localStorage.setItem("wordle_track", currentTrackId);
 
-      // Automatically unmute music if user explicitly picks a track
       if (audioMode !== "all") {
         audioMode = "all";
         localStorage.setItem("wordle_audio", audioMode);
@@ -1090,29 +1254,72 @@
       showToast(next.label);
     }
 
+    /* Theme-Specific Sound Effects */
     function playTypeSfx(step = 0) {
       const ctx = ensureAudio();
       if (!ctx) return;
-      playSynthVoice(320 + step * 32, 0.075, 0.045, "triangle", 1800);
+
+      switch (currentThemeId) {
+        case "paper":
+          // Calm, subtle minimal wooden tap
+          playVoice(280 + step * 18, 0.055, 0.055, "sine", 950);
+          break;
+        case "midnight":
+          // Ethereal glass-harp bell ping
+          playVoice(587.33 + step * 65, 0.16, 0.055, "sine", 2600);
+          break;
+        case "sepia":
+          // Crisp mechanical typewriter key clack
+          playBrushTick(0.055, false);
+          playVoice(220 + step * 15, 0.05, 0.065, "triangle", 1200);
+          break;
+        case "wave":
+          // Pentatonic marimba / water droplet
+          const penta = [392.0, 440.0, 523.25, 587.33, 659.25];
+          playPitchGlide(penta[step % 5] * 0.85, penta[step % 5] * 1.15, 0.09, 0.065, "sine");
+          break;
+        case "synthwave":
+          // Retro 8-bit laser blip
+          playPitchGlide(720 + step * 90, 260, 0.085, 0.055, "square");
+          break;
+        case "sunset":
+          // Warm Rhodes fifth chime
+          playVoice(349.23 + step * 44, 0.14, 0.055, "triangle", 1500);
+          playVoice((349.23 + step * 44) * 1.5, 0.14, 0.025, "sine", 1800);
+          break;
+        case "berry":
+          // Playful bouncy bubble pop
+          playPitchGlide(260 + step * 45, 560 + step * 70, 0.09, 0.07, "sine");
+          break;
+      }
     }
 
     function playDeleteSfx() {
       const ctx = ensureAudio();
       if (!ctx) return;
-      playSynthVoice(210, 0.08, 0.04, "sine", 900);
+      if (currentThemeId === "sepia") {
+        playBrushTick(0.04, false);
+        playVoice(170, 0.06, 0.055, "triangle", 800);
+      } else if (currentThemeId === "synthwave") {
+        playPitchGlide(340, 140, 0.09, 0.05, "sawtooth");
+      } else if (currentThemeId === "berry") {
+        playPitchGlide(420, 190, 0.08, 0.06, "sine");
+      } else {
+        playVoice(210, 0.075, 0.055, "sine", 850);
+      }
     }
 
     function playErrorSfx() {
       const ctx = ensureAudio();
       if (!ctx) return;
-      playSynthVoice(145, 0.14, 0.055, "sawtooth", 480, 0);
-      playSynthVoice(125, 0.18, 0.055, "sawtooth", 420, 0.11);
+      playVoice(150, 0.14, 0.075, "sawtooth", 500, 0);
+      playVoice(125, 0.18, 0.075, "sawtooth", 440, 0.11);
     }
 
     function playAcceptThudSfx() {
       const ctx = ensureAudio();
       if (!ctx) return;
-      playSynthVoice(130, 0.12, 0.055, "sine", 420, 0);
+      playVoice(125, 0.13, 0.085, "sine", 420, 0);
     }
 
     function playFlipSfx(color, colIdx) {
@@ -1120,44 +1327,44 @@
       if (!ctx) return;
       const delay = (colIdx * 115 + 160) / 1000;
       const baseFreq = 392 + colIdx * 55;
+      const waveType = currentThemeId === "synthwave" ? "square" : currentThemeId === "midnight" ? "sine" : "triangle";
+      const volScale = currentThemeId === "paper" ? 0.75 : 1.0;
 
       if (color === "green") {
-        playSynthVoice(baseFreq * 1.25, 0.24, 0.05, "triangle", 2200, delay);
-        playSynthVoice(baseFreq * 1.5, 0.28, 0.03, "sine", 2600, delay + 0.03);
+        playVoice(baseFreq * 1.25, 0.24, 0.065 * volScale, waveType, 2200, delay);
+        playVoice(baseFreq * 1.5, 0.28, 0.04 * volScale, "sine", 2600, delay + 0.03);
       } else if (color === "yellow") {
-        playSynthVoice(baseFreq, 0.2, 0.042, "triangle", 1600, delay);
+        playVoice(baseFreq, 0.2, 0.055 * volScale, waveType, 1600, delay);
       } else {
-        playSynthVoice(240 + colIdx * 15, 0.1, 0.03, "sine", 800, delay);
+        playVoice(240 + colIdx * 15, 0.1, 0.04 * volScale, "sine", 800, delay);
       }
     }
 
-    // Upbeat celebratory fanfare + bright chord shimmer on win
     function playWinSfx() {
       const ctx = ensureAudio();
       if (!ctx) return;
-      // Punchy upbeat kickoff chord right as the screen shakes
+      const leadWave = currentThemeId === "synthwave" ? "square" : "triangle";
+
       [261.63, 329.63, 392.0].forEach((f) => {
-        playSynthVoice(f, 0.22, 0.038, "triangle", 2000, 0.02);
+        playVoice(f, 0.24, 0.055, leadWave, 2000, 0.02);
       });
 
-      // Fast ascending major-9th arpeggio
       const run = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51];
       run.forEach((f, i) => {
         const t = 0.56 + i * 0.068;
-        playSynthVoice(f, 0.34, 0.052, "triangle", 2800, t);
-        playSynthVoice(f * 1.5, 0.24, 0.02, "sine", 3200, t + 0.015);
+        playVoice(f, 0.34, 0.072, leadWave, 2800, t);
+        playVoice(f * 1.5, 0.24, 0.032, "sine", 3200, t + 0.015);
       });
 
-      // Sparkling final major chord
       [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f) => {
-        playSynthVoice(f, 0.65, 0.032, "sine", 3000, 0.98);
+        playVoice(f, 0.65, 0.048, "sine", 3000, 0.98);
       });
     }
 
     updateAudioControls();
 
     /* =====================================================================
-       2. COLOR THEMES (Contrast removed; Midnight fixed; 3 vibrant added)
+       2. COLOR THEMES (Paper = Default Minimalistic)
        ===================================================================== */
     const THEMES = [
       { id: "paper", label: "Paper" },
@@ -1282,7 +1489,7 @@
       for (let c = 0; c < 5; c++) {
         const slotEl = document.createElement("div");
         slotEl.className = "tile-slot";
-        slotEl.style.setProperty("--idle-delay", `${-((r * 0.45 + c * 0.32) % 3.8).toFixed(2)}s`);
+        slotEl.style.setProperty("--idle-delay", `${-((r * 0.25 + c * 0.42) % 3.8).toFixed(2)}s`);
 
         const tileEl = document.createElement("div");
         tileEl.className = "tile";
