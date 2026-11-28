@@ -29,22 +29,55 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 16px;
+      padding: 12px 16px 16px;
       user-select: none;
     }
 
     header {
       width: 100%;
-      max-width: 480px;
-      text-align: center;
-      padding-bottom: 12px;
+      max-width: 500px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
 
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     header h1 {
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       letter-spacing: 0.14em;
-      font-weight: 700;
+      font-weight: 800;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn:hover { background: var(--key-bg); }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      gap: 8px;
     }
 
     .mode-tabs {
@@ -52,20 +85,18 @@
       background: var(--key-bg);
       padding: 3px;
       border-radius: 8px;
-      margin-top: 8px;
-      gap: 4px;
+      gap: 3px;
     }
 
     .mode-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 5px 14px;
+      padding: 5px 11px;
       border-radius: 6px;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .mode-btn.active {
@@ -74,26 +105,25 @@
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
     }
 
-    header p {
-      font-size: 0.78rem;
+    .subtitle {
+      font-size: 0.76rem;
       color: var(--muted);
-      margin-top: 6px;
     }
 
     .toast-area {
-      height: 36px;
+      height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 8px 0;
+      margin: 6px 0;
     }
 
     .toast {
       background: var(--text);
       color: #fff;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 6px;
-      font-size: 0.875rem;
+      font-size: 0.84rem;
       font-weight: 600;
       opacity: 0;
       transition: opacity 0.15s ease;
@@ -101,28 +131,158 @@
 
     .toast.show { opacity: 1; }
 
+    /* Lobby Panel */
+    .lobby-panel {
+      display: none;
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .lobby-panel.visible { display: block; }
+
+    .lobby-setup {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .lobby-setup p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .inline-form {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"], input[type="password"] {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus { border-color: var(--border-active); }
+
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-secondary { background: var(--key-bg); color: var(--text); }
+    .btn:active { opacity: 0.8; }
+
+    .lobby-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .lobby-code-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .lobby-players {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: var(--bg);
+    }
+
+    .player-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .mini-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mini-row {
+      display: flex;
+      gap: 2px;
+    }
+
+    .mini-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--border);
+    }
+
+    .mini-dot.green { background: var(--green); }
+    .mini-dot.yellow { background: var(--yellow); }
+    .mini-dot.gray { background: var(--gray); }
+
+    /* Main 6x5 Board */
+    .board-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .board-wrap.hidden { display: none; }
+
     .board {
       display: grid;
       grid-template-rows: repeat(6, 1fr);
-      gap: 6px;
+      gap: 5px;
     }
 
     .row {
       display: grid;
-      grid-template-columns: repeat(5, 58px);
-      gap: 6px;
+      grid-template-columns: repeat(5, 54px);
+      gap: 5px;
     }
 
     .tile {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.75rem;
+      font-size: 1.6rem;
       font-weight: 700;
       text-transform: uppercase;
       transition: transform 0.12s ease, background-color 0.25s ease, border-color 0.25s ease;
@@ -138,20 +298,20 @@
     .tile.gray, .key.gray { background: var(--gray); border-color: var(--gray); color: #fff; }
 
     .actions {
-      min-height: 38px;
+      min-height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin: 10px 0;
+      gap: 8px;
+      margin: 8px 0;
     }
 
     .action-btn {
       display: none;
       border: none;
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 6px;
-      font-size: 0.875rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -159,32 +319,33 @@
     .action-btn.visible { display: inline-block; }
     .action-btn.primary { background: var(--green); color: #fff; }
     .action-btn.secondary { background: var(--key-bg); color: var(--text); }
-    .action-btn:active { opacity: 0.8; }
 
     .keyboard {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
+
+    .keyboard.hidden { display: none; }
 
     .kb-row {
       display: flex;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .key {
-      height: 50px;
-      min-width: 32px;
+      height: 46px;
+      min-width: 28px;
       flex: 1;
       max-width: 44px;
       border: none;
       border-radius: 6px;
       background: var(--key-bg);
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -193,48 +354,164 @@
     }
 
     .key.wide {
-      max-width: 68px;
+      max-width: 66px;
       flex: 1.5;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
     }
 
-    .key:active { opacity: 0.75; }
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 380px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h2 { font-size: 1.05rem; }
+
+    .close-x {
+      border: none;
+      background: transparent;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      padding: 8px 4px;
+      border-radius: 8px;
+    }
+
+    .stat-val { font-size: 1.15rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.68rem; color: var(--muted); }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .lb-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      font-size: 0.84rem;
+    }
+
+    .auth-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .auth-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
 
     @media (max-width: 380px) {
-      .row { grid-template-columns: repeat(5, 50px); }
-      .tile { width: 50px; height: 50px; font-size: 1.5rem; }
+      .row { grid-template-columns: repeat(5, 48px); }
+      .tile { width: 48px; height: 48px; font-size: 1.45rem; }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>WORDLE</h1>
-    <div class="mode-tabs">
-      <button id="tab-daily" class="mode-btn active">Daily</button>
-      <button id="tab-free" class="mode-btn">Free Play</button>
+    <div class="top-bar">
+      <h1>WORDLE</h1>
+      <div class="top-controls">
+        <button id="lb-btn" class="pill-btn">Leaderboard</button>
+        <button id="account-btn" class="pill-btn">Sign In</button>
+      </div>
     </div>
-    <p id="subtitle"></p>
+    <div class="nav-row">
+      <div class="mode-tabs">
+        <button id="tab-daily" class="mode-btn active">Daily</button>
+        <button id="tab-free" class="mode-btn">Free Play</button>
+        <button id="tab-lobby" class="mode-btn">Lobby</button>
+      </div>
+      <span id="subtitle" class="subtitle"></span>
+    </div>
   </header>
 
   <div class="toast-area">
     <div id="toast" class="toast"></div>
   </div>
 
-  <main class="board" id="board"></main>
+  <!-- Lobby Controls & Live Scoreboard -->
+  <section id="lobby-panel" class="lobby-panel"></section>
 
-  <div class="actions">
-    <button id="new-word-btn" class="action-btn secondary">New Word</button>
-    <button id="share-btn" class="action-btn primary">Copy Result</button>
-  </div>
+  <!-- Game Board -->
+  <main id="board-wrap" class="board-wrap">
+    <div class="board" id="board"></div>
+    <div class="actions">
+      <button id="new-word-btn" class="action-btn secondary">New Word</button>
+      <button id="share-btn" class="action-btn primary">Copy Result</button>
+    </div>
+  </main>
 
   <section class="keyboard" id="keyboard"></section>
 
+  <!-- Account / Stats Modal -->
+  <div id="account-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="account-modal-title">Quick Account</h2>
+        <button class="close-x" onclick="closeModal('account-modal')">&times;</button>
+      </div>
+      <div id="account-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div id="lb-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Leaderboard</h2>
+        <button class="close-x" onclick="closeModal('lb-modal')">&times;</button>
+      </div>
+      <div id="lb-modal-body" class="lb-list"></div>
+    </div>
+  </div>
+
   <script>
     const TODAY = new Date().toLocaleDateString("en-CA");
-    const STORAGE_KEYS = {
-      daily: "daily_wordle_state_v1",
-      free: "free_wordle_state_v1"
-    };
     const KEY_ROWS = [
       ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
       ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
@@ -242,28 +519,33 @@
     ];
     const COLOR_RANK = { gray: 1, yellow: 2, green: 3 };
 
+    let authToken = localStorage.getItem("wordle_token") || null;
+    let currentUser = null;
+    let activeMode = "daily";
+    let currentGuess = "";
+    let isSubmitting = false;
+
+    let states = {
+      daily: { date: TODAY, guesses: [], results: [], status: "playing", answer: null },
+      free: { seed: makeSeed(), guesses: [], results: [], status: "playing", answer: null },
+      lobby: { code: null, players: [], guesses: [], results: [], status: "playing", answer: null }
+    };
+
+    let pendingLobbyCode = new URLSearchParams(window.location.search).get("lobby");
+    if (pendingLobbyCode) {
+      pendingLobbyCode = pendingLobbyCode.trim().toUpperCase();
+    }
+    let lobbyPollTimer = null;
+
     function makeSeed() {
       return Math.random().toString(36).slice(2) + Date.now().toString(36);
     }
 
-    function createEmptyState(mode) {
-      return {
-        date: mode === "daily" ? TODAY : null,
-        seed: mode === "free" ? makeSeed() : null,
-        guesses: [],
-        results: [],
-        status: "playing",
-        answer: null
-      };
+    function authHeaders() {
+      const h = { "Content-Type": "application/json" };
+      if (authToken) h["Authorization"] = `Bearer ${authToken}`;
+      return h;
     }
-
-    let activeMode = "daily";
-    let states = {
-      daily: createEmptyState("daily"),
-      free: createEmptyState("free")
-    };
-    let currentGuess = "";
-    let isSubmitting = false;
 
     // Build 6x5 board
     const boardEl = document.getElementById("board");
@@ -279,7 +561,7 @@
       boardEl.appendChild(rowEl);
     }
 
-    // Build on-screen keyboard
+    // Build keyboard
     const kbEl = document.getElementById("keyboard");
     KEY_ROWS.forEach((row) => {
       const rowEl = document.createElement("div");
@@ -301,7 +583,7 @@
       toast.classList.add("show");
       clearTimeout(toast._timer);
       if (!persistent) {
-        toast._timer = setTimeout(() => toast.classList.remove("show"), 2000);
+        toast._timer = setTimeout(() => toast.classList.remove("show"), 2200);
       }
     }
 
@@ -309,6 +591,15 @@
       const toast = document.getElementById("toast");
       clearTimeout(toast._timer);
       toast.classList.remove("show");
+    }
+
+    function updateAccountButton() {
+      const btn = document.getElementById("account-btn");
+      if (currentUser) {
+        btn.textContent = `@${currentUser.username} · ${currentUser.points}p`;
+      } else {
+        btn.textContent = "Sign In";
+      }
     }
 
     function updateKeyColor(letter, color) {
@@ -322,16 +613,105 @@
       }
     }
 
-    function renderBoard() {
-      const st = states[activeMode];
+    function renderMiniGrid(colorsHistory) {
+      if (!colorsHistory || !colorsHistory.length) return "";
+      const rowsHtml = colorsHistory
+        .map(
+          (row) =>
+            `<div class="mini-row">${row
+              .map((c) => `<span class="mini-dot ${c}"></span>`)
+              .join("")}</div>`
+        )
+        .join("");
+      return `<div class="mini-grid">${rowsHtml}</div>`;
+    }
 
-      // Update header tabs & subtitle
+    function renderLobbyPanel() {
+      const panel = document.getElementById("lobby-panel");
+      if (activeMode !== "lobby") {
+        panel.classList.remove("visible");
+        return;
+      }
+      panel.classList.add("visible");
+
+      if (!currentUser) {
+        panel.innerHTML = `
+          <div class="lobby-setup">
+            <p>${pendingLobbyCode ? `Sign in to join lobby <strong>${pendingLobbyCode}</strong>` : "Sign in with a username & 4-digit PIN to play with friends."}</p>
+            <div class="inline-form">
+              <input id="inline-user" type="text" placeholder="Username" maxlength="16" style="width:130px" />
+              <input id="inline-pin" type="password" placeholder="4-digit PIN" maxlength="4" inputmode="numeric" style="width:105px" />
+              <button class="btn btn-primary" onclick="submitQuickAuth('inline-user','inline-pin')">Enter</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const lob = states.lobby;
+      if (!lob.code) {
+        panel.innerHTML = `
+          <div class="lobby-setup">
+            <p>Create a room and share the link, or enter a friend's code.</p>
+            <div class="inline-form">
+              <button class="btn btn-primary" onclick="createLobby()">+ Create Lobby</button>
+              <input id="join-code-input" type="text" placeholder="6-letter code" maxlength="6" style="width:130px;text-transform:uppercase" />
+              <button class="btn btn-secondary" onclick="joinLobbyFromInput()">Join</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const playersHtml = lob.players
+        .map((p, idx) => {
+          let badge = `${p.guesses_count}/6`;
+          if (p.status === "won") badge = `#${idx + 1} · Solved (${p.guesses_count}/6) +${p.points}p`;
+          else if (p.status === "lost") badge = `X/6`;
+          return `
+            <div class="player-row">
+              <div class="player-left">
+                <span>@${p.username}${p.username === currentUser.username ? " (you)" : ""}</span>
+                <span style="color:var(--muted);font-weight:500">${badge}</span>
+              </div>
+              ${renderMiniGrid(p.colors)}
+            </div>
+          `;
+        })
+        .join("");
+
+      panel.innerHTML = `
+        <div class="lobby-header">
+          <span class="lobby-code-tag">LOBBY: ${lob.code}</span>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-primary" onclick="copyLobbyLink()">Copy Invite Link</button>
+            <button class="btn btn-secondary" onclick="leaveLobby()">Leave</button>
+          </div>
+        </div>
+        <div class="lobby-players">${playersHtml}</div>
+      `;
+    }
+
+    function renderUI() {
       document.getElementById("tab-daily").classList.toggle("active", activeMode === "daily");
       document.getElementById("tab-free").classList.toggle("active", activeMode === "free");
-      document.getElementById("subtitle").textContent =
-        activeMode === "daily" ? TODAY : "Unlimited practice";
+      document.getElementById("tab-lobby").classList.toggle("active", activeMode === "lobby");
 
-      // Reset board tiles
+      const sub = document.getElementById("subtitle");
+      if (activeMode === "daily") sub.textContent = TODAY;
+      else if (activeMode === "free") sub.textContent = "Unlimited practice";
+      else sub.textContent = states.lobby.code ? "Multiplayer race" : "Play with friends";
+
+      renderLobbyPanel();
+
+      const showBoard = activeMode !== "lobby" || (currentUser && states.lobby.code);
+      document.getElementById("board-wrap").classList.toggle("hidden", !showBoard);
+      document.getElementById("keyboard").classList.toggle("hidden", !showBoard);
+
+      if (!showBoard) return;
+
+      const st = states[activeMode];
+
       for (let r = 0; r < 6; r++) {
         for (let c = 0; c < 5; c++) {
           const tile = document.getElementById(`tile-${r}-${c}`);
@@ -340,13 +720,11 @@
         }
       }
 
-      // Reset keyboard colors
       document.querySelectorAll(".key").forEach((btn) => {
         btn.classList.remove("gray", "yellow", "green");
         delete btn.dataset.color;
       });
 
-      // Render submitted guesses
       st.guesses.forEach((word, r) => {
         const colors = st.results[r];
         for (let c = 0; c < 5; c++) {
@@ -357,7 +735,6 @@
         }
       });
 
-      // Render active input row
       const activeRow = st.guesses.length;
       if (activeRow < 6 && st.status === "playing") {
         for (let c = 0; c < 5; c++) {
@@ -368,15 +745,18 @@
         }
       }
 
-      // Toggle action buttons
       document.getElementById("share-btn").classList.toggle("visible", st.status !== "playing");
       document.getElementById("new-word-btn").classList.toggle("visible", activeMode === "free");
     }
 
     function syncEndBanner() {
+      if (activeMode === "lobby" && (!currentUser || !states.lobby.code)) {
+        hideToast();
+        return;
+      }
       const st = states[activeMode];
       if (st.status === "won") {
-        showToast(activeMode === "daily" ? "Solved! Come back tomorrow." : "You got it!", true);
+        showToast(activeMode === "daily" ? "Solved! Come back tomorrow." : "Solved!", true);
       } else if (st.status === "lost") {
         showToast(`Answer: ${st.answer.toUpperCase()}`, true);
       } else {
@@ -384,43 +764,191 @@
       }
     }
 
-    function saveState(mode) {
-      localStorage.setItem(STORAGE_KEYS[mode], JSON.stringify(states[mode]));
+    function saveLocalStates() {
+      localStorage.setItem("daily_wordle_state_v1", JSON.stringify(states.daily));
+      localStorage.setItem("free_wordle_state_v1", JSON.stringify(states.free));
     }
 
-    function loadStates() {
+    function loadLocalStates() {
       try {
-        const savedDaily = JSON.parse(localStorage.getItem(STORAGE_KEYS.daily));
-        if (savedDaily && savedDaily.date === TODAY) {
-          states.daily = savedDaily;
-        }
+        const d = JSON.parse(localStorage.getItem("daily_wordle_state_v1"));
+        if (d && d.date === TODAY) states.daily = d;
       } catch (_) {}
-
       try {
-        const savedFree = JSON.parse(localStorage.getItem(STORAGE_KEYS.free));
-        if (savedFree && savedFree.seed) {
-          states.free = savedFree;
-        }
+        const f = JSON.parse(localStorage.getItem("free_wordle_state_v1"));
+        if (f && f.seed) states.free = f;
       } catch (_) {}
+    }
 
-      renderBoard();
+    async function fetchMe() {
+      if (!authToken) return;
+      try {
+        const res = await fetch("/api/me", { headers: authHeaders() });
+        if (!res.ok) {
+          authToken = null;
+          localStorage.removeItem("wordle_token");
+          return;
+        }
+        const data = await res.json();
+        currentUser = data.user;
+        updateAccountButton();
+      } catch (_) {}
+    }
+
+    async function submitQuickAuth(userInputId, pinInputId) {
+      const username = document.getElementById(userInputId).value.trim();
+      const pin = document.getElementById(pinInputId).value.trim();
+      try {
+        const res = await fetch("/api/auth", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, pin })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.detail || "Sign in failed");
+          return;
+        }
+        authToken = data.token;
+        currentUser = data.user;
+        localStorage.setItem("wordle_token", authToken);
+        updateAccountButton();
+        closeModal("account-modal");
+        showToast(`Signed in as @${currentUser.username}`);
+
+        if (pendingLobbyCode) {
+          const code = pendingLobbyCode;
+          pendingLobbyCode = null;
+          await joinLobby(code);
+        } else {
+          renderUI();
+        }
+      } catch (_) {
+        showToast("Connection error");
+      }
+    }
+
+    function logout() {
+      authToken = null;
+      currentUser = null;
+      localStorage.removeItem("wordle_token");
+      leaveLobby();
+      updateAccountButton();
+      closeModal("account-modal");
+      renderUI();
+      showToast("Signed out");
+    }
+
+    function applyLobbyPayload(data) {
+      const me = data.players.find((p) => p.username === currentUser.username);
+      states.lobby = {
+        code: data.code,
+        players: data.players,
+        guesses: me && me.guesses ? me.guesses : [],
+        results: me ? me.colors : [],
+        status: me ? me.status : "playing",
+        answer: data.answer
+      };
+      renderUI();
       syncEndBanner();
+    }
+
+    async function createLobby() {
+      try {
+        const res = await fetch("/api/lobby", { method: "POST", headers: authHeaders() });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.detail || "Could not create lobby");
+          return;
+        }
+        currentGuess = "";
+        applyLobbyPayload(data);
+        startLobbyPolling();
+        window.history.replaceState({}, "", `/?lobby=${data.code}`);
+      } catch (_) {
+        showToast("Server error");
+      }
+    }
+
+    async function joinLobby(code) {
+      const clean = code.trim().toUpperCase();
+      if (!clean) return;
+      try {
+        const res = await fetch(`/api/lobby/${clean}`, { headers: authHeaders() });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.detail || "Lobby not found");
+          return;
+        }
+        currentGuess = "";
+        applyLobbyPayload(data);
+        startLobbyPolling();
+        window.history.replaceState({}, "", `/?lobby=${data.code}`);
+      } catch (_) {
+        showToast("Server error");
+      }
+    }
+
+    function joinLobbyFromInput() {
+      const val = document.getElementById("join-code-input").value;
+      joinLobby(val);
+    }
+
+    function startLobbyPolling() {
+      stopLobbyPolling();
+      lobbyPollTimer = setInterval(async () => {
+        if (activeMode !== "lobby" || !states.lobby.code || !currentUser || isSubmitting) return;
+        try {
+          const res = await fetch(`/api/lobby/${states.lobby.code}`, { headers: authHeaders() });
+          if (res.ok) {
+            const data = await res.json();
+            applyLobbyPayload(data);
+          }
+        } catch (_) {}
+      }, 2500);
+    }
+
+    function stopLobbyPolling() {
+      if (lobbyPollTimer) {
+        clearInterval(lobbyPollTimer);
+        lobbyPollTimer = null;
+      }
+    }
+
+    function leaveLobby() {
+      stopLobbyPolling();
+      states.lobby = { code: null, players: [], guesses: [], results: [], status: "playing", answer: null };
+      currentGuess = "";
+      window.history.replaceState({}, "", "/");
+      renderUI();
+      hideToast();
+    }
+
+    async function copyLobbyLink() {
+      const url = `${window.location.origin}/?lobby=${states.lobby.code}`;
+      await navigator.clipboard.writeText(url);
+      showToast("Invite link copied!");
     }
 
     function switchMode(mode) {
       if (isSubmitting || activeMode === mode) return;
       activeMode = mode;
       currentGuess = "";
-      renderBoard();
+      if (mode === "lobby" && currentUser && states.lobby.code) {
+        startLobbyPolling();
+      } else {
+        stopLobbyPolling();
+      }
+      renderUI();
       syncEndBanner();
     }
 
     function startNewFreeGame() {
       if (isSubmitting) return;
-      states.free = createEmptyState("free");
+      states.free = { seed: makeSeed(), guesses: [], results: [], status: "playing", answer: null };
       currentGuess = "";
-      saveState("free");
-      renderBoard();
+      saveLocalStates();
+      renderUI();
       showToast("New word ready");
     }
 
@@ -435,9 +963,32 @@
 
       isSubmitting = true;
       try {
+        if (mode === "lobby") {
+          const res = await fetch(`/api/lobby/${st.code}/guess`, {
+            method: "POST",
+            headers: authHeaders(),
+            body: JSON.stringify({ guess: currentGuess })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showToast(data.detail || "Invalid guess");
+            return;
+          }
+          currentGuess = "";
+          if (data.user) {
+            currentUser = data.user;
+            updateAccountButton();
+          }
+          applyLobbyPayload(data);
+          if (data.points_earned > 0) {
+            showToast(`+${data.points_earned} pts!`, true);
+          }
+          return;
+        }
+
         const res = await fetch("/api/guess", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: authHeaders(),
           body: JSON.stringify({
             guess: currentGuess,
             mode: mode,
@@ -465,9 +1016,18 @@
           st.answer = data.answer;
         }
 
-        saveState(mode);
-        renderBoard();
+        if (data.user) {
+          currentUser = data.user;
+          updateAccountButton();
+        }
+
+        saveLocalStates();
+        renderUI();
         syncEndBanner();
+
+        if (data.points_earned > 0) {
+          showToast(`Solved! +${data.points_earned} pts`, true);
+        }
       } catch (_) {
         showToast("Server error — check connection");
       } finally {
@@ -476,6 +1036,7 @@
     }
 
     function handleKey(key) {
+      if (activeMode === "lobby" && (!currentUser || !states.lobby.code)) return;
       const st = states[activeMode];
       if (st.status !== "playing" || isSubmitting) return;
 
@@ -483,18 +1044,83 @@
         submitGuess();
       } else if (key === "⌫" || key === "BACKSPACE") {
         currentGuess = currentGuess.slice(0, -1);
-        renderBoard();
+        renderUI();
       } else if (/^[A-Z]$/.test(key) && currentGuess.length < 5) {
         currentGuess += key.toLowerCase();
-        renderBoard();
+        renderUI();
       }
+    }
+
+    function openAccountModal() {
+      const title = document.getElementById("account-modal-title");
+      const body = document.getElementById("account-modal-body");
+
+      if (!currentUser) {
+        title.textContent = "Quick Account";
+        body.innerHTML = `
+          <div class="auth-stack">
+            <p class="auth-note">Enter any username and 4-digit PIN. New usernames are registered automatically; existing ones sign in.</p>
+            <input id="modal-user" type="text" placeholder="Username (e.g. kamol)" maxlength="16" />
+            <input id="modal-pin" type="password" placeholder="4-digit PIN (e.g. 1234)" maxlength="4" inputmode="numeric" />
+            <button class="btn btn-primary" onclick="submitQuickAuth('modal-user','modal-pin')">Continue</button>
+          </div>
+        `;
+      } else {
+        const winPct = currentUser.played ? Math.round((currentUser.won / currentUser.played) * 100) : 0;
+        title.textContent = `@${currentUser.username}`;
+        body.innerHTML = `
+          <div class="stat-grid">
+            <div class="stat-box"><div class="stat-val">${currentUser.points}</div><div class="stat-lbl">Points</div></div>
+            <div class="stat-box"><div class="stat-val">${currentUser.played}</div><div class="stat-lbl">Played</div></div>
+            <div class="stat-box"><div class="stat-val">${winPct}%</div><div class="stat-lbl">Win %</div></div>
+            <div class="stat-box"><div class="stat-val">${currentUser.streak}</div><div class="stat-lbl">Streak</div></div>
+          </div>
+          <button class="btn btn-secondary" style="width:100%" onclick="logout()">Sign Out</button>
+        `;
+      }
+      document.getElementById("account-modal").classList.add("open");
+    }
+
+    async function openLeaderboardModal() {
+      const body = document.getElementById("lb-modal-body");
+      body.innerHTML = `<p style="font-size:0.84rem;color:var(--muted)">Loading...</p>`;
+      document.getElementById("lb-modal").classList.add("open");
+
+      try {
+        const res = await fetch("/api/leaderboard");
+        const data = await res.json();
+        if (!data.leaderboard.length) {
+          body.innerHTML = `<p style="font-size:0.84rem;color:var(--muted)">No scores yet. Sign in and solve a word!</p>`;
+          return;
+        }
+        body.innerHTML = data.leaderboard
+          .map(
+            (u, i) => `
+            <div class="lb-row">
+              <span><strong>#${i + 1}</strong> @${u.username}</span>
+              <span><strong>${u.points} pts</strong> · ${u.won}W</span>
+            </div>
+          `
+          )
+          .join("");
+      } catch (_) {
+        body.innerHTML = `<p style="font-size:0.84rem;color:var(--muted)">Failed to load leaderboard.</p>`;
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
     }
 
     document.getElementById("tab-daily").addEventListener("click", () => switchMode("daily"));
     document.getElementById("tab-free").addEventListener("click", () => switchMode("free"));
+    document.getElementById("tab-lobby").addEventListener("click", () => switchMode("lobby"));
     document.getElementById("new-word-btn").addEventListener("click", startNewFreeGame);
+    document.getElementById("account-btn").addEventListener("click", openAccountModal);
+    document.getElementById("lb-btn").addEventListener("click", openLeaderboardModal);
 
     document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT") return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       handleKey(e.key.toUpperCase());
     });
@@ -503,7 +1129,12 @@
       const st = states[activeMode];
       const emojiMap = { green: "🟩", yellow: "🟨", gray: "⬛" };
       const score = st.status === "won" ? st.guesses.length : "X";
-      const label = activeMode === "daily" ? TODAY : "(Free Play)";
+      const label =
+        activeMode === "daily"
+          ? TODAY
+          : activeMode === "lobby"
+          ? `Lobby ${st.code}`
+          : "(Free Play)";
       const grid = st.results
         .map((row) => row.map((c) => emojiMap[c]).join(""))
         .join("\n");
@@ -512,7 +1143,25 @@
       showToast("Copied to clipboard!");
     });
 
-    loadStates();
+    async function boot() {
+      loadLocalStates();
+      await fetchMe();
+
+      if (pendingLobbyCode) {
+        activeMode = "lobby";
+        if (currentUser) {
+          const code = pendingLobbyCode;
+          pendingLobbyCode = null;
+          await joinLobby(code);
+          return;
+        }
+      }
+
+      renderUI();
+      syncEndBanner();
+    }
+
+    boot();
   </script>
 </body>
 </html>
