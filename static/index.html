@@ -21,20 +21,21 @@
       --tile-shadow: rgba(31, 35, 40, 0.12);
     }
 
+    /* Fixed Midnight: distinct separation between dark bg (#0f1117), unplayed keys (#252a37), and revealed gray (#5e667a) */
     [data-theme="midnight"] {
-      --bg: #121316;
-      --surface: #1b1d23;
-      --text: #eceef2;
-      --muted: #8b92a0;
-      --border: #2e323c;
-      --border-active: #7d8594;
-      --green: #538d4e;
-      --yellow: #b59f3b;
-      --gray: #3a3d45;
-      --key-bg: #2a2d36;
-      --toast-bg: #eceef2;
-      --toast-text: #121316;
-      --tile-shadow: rgba(0, 0, 0, 0.45);
+      --bg: #0f1117;
+      --surface: #181b24;
+      --text: #f1f3f8;
+      --muted: #939cb0;
+      --border: #2e3444;
+      --border-active: #8d97b0;
+      --green: #4ea854;
+      --yellow: #d9a836;
+      --gray: #5e667a;
+      --key-bg: #252a37;
+      --toast-bg: #f1f3f8;
+      --toast-text: #0f1117;
+      --tile-shadow: rgba(0, 0, 0, 0.5);
     }
 
     [data-theme="sepia"] {
@@ -69,20 +70,55 @@
       --tile-shadow: rgba(22, 38, 59, 0.14);
     }
 
-    [data-theme="contrast"] {
-      --bg: #ffffff;
-      --surface: #f7f9fb;
-      --text: #111111;
-      --muted: #595959;
-      --border: #c2c8d0;
-      --border-active: #333333;
-      --green: #f5793a;
-      --yellow: #85c0f9;
-      --gray: #787c7e;
-      --key-bg: #e2e6ec;
-      --toast-bg: #111111;
+    /* Vibrant Theme 1: Synthwave */
+    [data-theme="synthwave"] {
+      --bg: #16102b;
+      --surface: #211842;
+      --text: #f7f2ff;
+      --muted: #a698cc;
+      --border: #3a2c6b;
+      --border-active: #c084fc;
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --gray: #574c7d;
+      --key-bg: #2d2159;
+      --toast-bg: #f43f5e;
       --toast-text: #ffffff;
-      --tile-shadow: rgba(0, 0, 0, 0.14);
+      --tile-shadow: rgba(8, 4, 20, 0.55);
+    }
+
+    /* Vibrant Theme 2: Sunset */
+    [data-theme="sunset"] {
+      --bg: #fff2ea;
+      --surface: #ffffff;
+      --text: #2d1b18;
+      --muted: #856660;
+      --border: #f0cfc0;
+      --border-active: #d97757;
+      --green: #0d9488;
+      --yellow: #f97316;
+      --gray: #7c6f6c;
+      --key-bg: #ffe0cf;
+      --toast-bg: #2d1b18;
+      --toast-text: #fff2ea;
+      --tile-shadow: rgba(180, 83, 60, 0.14);
+    }
+
+    /* Vibrant Theme 3: Berry */
+    [data-theme="berry"] {
+      --bg: #231123;
+      --surface: #301830;
+      --text: #fdf2f8;
+      --muted: #c49bc0;
+      --border: #4d294d;
+      --border-active: #e879f9;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --gray: #6e546e;
+      --key-bg: #3e203e;
+      --toast-bg: #fdf2f8;
+      --toast-text: #231123;
+      --tile-shadow: rgba(12, 4, 12, 0.5);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -92,14 +128,44 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100dvh;
+      user-select: none;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px 16px;
-      user-select: none;
-      overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell.shake-light {
+      animation: screenShakeLight 0.28s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    .app-shell.shake-heavy {
+      animation: screenShakeHeavy 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes screenShakeLight {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-3px, 3px) rotate(-0.35deg); }
+      50% { transform: translate(3px, -2px) rotate(0.35deg); }
+      75% { transform: translate(-2px, 1px) rotate(-0.15deg); }
+    }
+
+    @keyframes screenShakeHeavy {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      12% { transform: translate(-9px, 6px) rotate(-1.2deg); }
+      25% { transform: translate(9px, -7px) rotate(1.2deg); }
+      38% { transform: translate(-8px, -4px) rotate(-0.9deg); }
+      52% { transform: translate(7px, 5px) rotate(0.9deg); }
+      66% { transform: translate(-5px, 3px) rotate(-0.5deg); }
+      82% { transform: translate(4px, -2px) rotate(0.4deg); }
     }
 
     header {
@@ -117,8 +183,8 @@
     }
 
     header h1 {
-      font-size: 1.25rem;
-      letter-spacing: 0.14em;
+      font-size: 1.2rem;
+      letter-spacing: 0.13em;
       font-weight: 800;
     }
 
@@ -134,9 +200,9 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 5px 8px;
+      padding: 4px 8px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 2px 0 var(--border);
@@ -184,7 +250,7 @@
     .mode-btn.active {
       background: var(--surface);
       color: var(--text);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
       transform: scale(1.03);
     }
 
@@ -367,7 +433,6 @@
       animation: balatroShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
 
-    /* Outer slot handles gentle idle Balatro card sway */
     .tile-slot {
       width: 54px;
       height: 54px;
@@ -396,7 +461,6 @@
                   border-color 0.2s ease;
     }
 
-    /* Glossy Balatro card sheen across revealed tiles */
     .tile.green::after,
     .tile.yellow::after,
     .tile.gray::after {
@@ -440,21 +504,21 @@
     .tile.green {
       background: var(--green);
       border-color: var(--green);
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.24), 0 5px 12px var(--tile-shadow);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28), 0 5px 12px var(--tile-shadow);
       color: #fff;
     }
 
     .tile.yellow {
       background: var(--yellow);
       border-color: var(--yellow);
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.24), 0 5px 12px var(--tile-shadow);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28), 0 5px 12px var(--tile-shadow);
       color: #fff;
     }
 
     .tile.gray {
       background: var(--gray);
       border-color: var(--gray);
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.24), 0 5px 12px var(--tile-shadow);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28), 0 5px 12px var(--tile-shadow);
       color: #fff;
     }
 
@@ -462,7 +526,6 @@
     .key.yellow { background: var(--yellow); border-color: var(--yellow); color: #fff; }
     .key.gray { background: var(--gray); border-color: var(--gray); color: #fff; }
 
-    /* Balatro Floating Score Pop-up */
     .score-pop {
       position: absolute;
       top: 42%;
@@ -584,7 +647,7 @@
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -609,7 +672,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.48);
+      background: rgba(0, 0, 0, 0.52);
       display: none;
       align-items: center;
       justify-content: center;
@@ -627,7 +690,7 @@
       width: 100%;
       max-width: 380px;
       padding: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
       animation: balatroPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -702,42 +765,45 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="top-bar">
-      <h1>WORDLE</h1>
-      <div class="top-controls">
-        <button id="audio-btn" class="pill-btn">Audio: On</button>
-        <button id="theme-btn" class="pill-btn">Paper</button>
-        <button id="lb-btn" class="pill-btn">Leaders</button>
-        <button id="account-btn" class="pill-btn">Sign In</button>
+  <div id="app-shell" class="app-shell">
+    <header>
+      <div class="top-bar">
+        <h1>WORDLE</h1>
+        <div class="top-controls">
+          <button id="track-btn" class="pill-btn" title="Switch music track">♪ Velvet Waltz</button>
+          <button id="audio-btn" class="pill-btn">Audio: On</button>
+          <button id="theme-btn" class="pill-btn">Paper</button>
+          <button id="lb-btn" class="pill-btn">Leaders</button>
+          <button id="account-btn" class="pill-btn">Sign In</button>
+        </div>
       </div>
-    </div>
-    <div class="nav-row">
-      <div class="mode-tabs">
-        <button id="tab-daily" class="mode-btn active">Daily</button>
-        <button id="tab-free" class="mode-btn">Free Play</button>
-        <button id="tab-lobby" class="mode-btn">Lobby</button>
+      <div class="nav-row">
+        <div class="mode-tabs">
+          <button id="tab-daily" class="mode-btn active">Daily</button>
+          <button id="tab-free" class="mode-btn">Free Play</button>
+          <button id="tab-lobby" class="mode-btn">Lobby</button>
+        </div>
+        <span id="subtitle" class="subtitle"></span>
       </div>
-      <span id="subtitle" class="subtitle"></span>
-    </div>
-  </header>
+    </header>
 
-  <div class="toast-area">
-    <div id="toast" class="toast"></div>
+    <div class="toast-area">
+      <div id="toast" class="toast"></div>
+    </div>
+
+    <section id="lobby-panel" class="lobby-panel"></section>
+
+    <main id="board-wrap" class="board-wrap">
+      <div class="board" id="board"></div>
+      <div id="score-pop" class="score-pop"></div>
+      <div class="actions">
+        <button id="new-word-btn" class="action-btn secondary">New Word</button>
+        <button id="share-btn" class="action-btn primary">Copy Result</button>
+      </div>
+    </main>
+
+    <section class="keyboard" id="keyboard"></section>
   </div>
-
-  <section id="lobby-panel" class="lobby-panel"></section>
-
-  <main id="board-wrap" class="board-wrap">
-    <div class="board" id="board"></div>
-    <div id="score-pop" class="score-pop"></div>
-    <div class="actions">
-      <button id="new-word-btn" class="action-btn secondary">New Word</button>
-      <button id="share-btn" class="action-btn primary">Copy Result</button>
-    </div>
-  </main>
-
-  <section class="keyboard" id="keyboard"></section>
 
   <div id="account-modal" class="modal-backdrop">
     <div class="modal">
@@ -761,7 +827,7 @@
 
   <script>
     /* =====================================================================
-       1. PROCEDURAL BALATRO-STYLE LO-FI WALTZ SYNTH & TACTILE SFX (Web Audio)
+       1. MULTI-TRACK PROCEDURAL SOUNDTRACK & TACTILE SFX (Web Audio API)
        ===================================================================== */
     const AUDIO_MODES = [
       { id: "all", label: "Audio: On" },
@@ -769,22 +835,136 @@
       { id: "off", label: "Muted" }
     ];
 
-    let audioMode = localStorage.getItem("wordle_audio") || "all";
-    let audioCtx = null;
-    let musicTimer = null;
-    let musicBeat = 0;
+    const MUSIC_TRACKS = [
+      {
+        id: "waltz",
+        name: "Velvet Waltz",
+        stepMs: 555, // ~108 BPM quarter-note waltz (3/4)
+        chords: [
+          { bass: 110.0, notes: [261.63, 329.63, 392.0, 493.88], bell: 659.25 }, // Am9
+          { bass: 87.31, notes: [261.63, 329.63, 349.23, 440.0], bell: 523.25 }, // Fmaj7
+          { bass: 73.42, notes: [220.0, 261.63, 329.63, 392.0], bell: 587.33 }, // Dm9
+          { bass: 82.41, notes: [207.65, 293.66, 329.63, 392.0], bell: 493.88 }  // E7#9
+        ],
+        playStep(step) {
+          const bar = Math.floor(step / 3) % this.chords.length;
+          const beat = step % 3;
+          const c = this.chords[bar];
+          if (beat === 0) {
+            playSynthVoice(c.bass, 1.3, 0.042, "sine", 420, 0, true);
+            playSynthVoice(c.bell, 1.1, 0.011, "sine", 1400, 0.04, true);
+          } else {
+            c.notes.forEach((n, idx) => {
+              playSynthVoice(n, 0.55, 0.012, "triangle", 820, idx * 0.012, true);
+            });
+          }
+        }
+      },
+      {
+        id: "bossa",
+        name: "Midnight Bossa",
+        stepMs: 242, // ~124 BPM 8th-note bossa nova groove (8 steps per bar)
+        chords: [
+          { root: 146.83, fifth: 220.0, notes: [261.63, 329.63, 349.23, 440.0], lead: 659.25 }, // Dm9
+          { root: 98.0, fifth: 146.83, notes: [246.94, 293.66, 349.23, 440.0], lead: 587.33 },  // G13
+          { root: 130.81, fifth: 196.0, notes: [246.94, 293.66, 329.63, 392.0], lead: 493.88 }, // Cmaj9
+          { root: 110.0, fifth: 164.81, notes: [261.63, 311.13, 392.0, 466.16], lead: 523.25 }  // A7b13
+        ],
+        playStep(step) {
+          const bar = Math.floor(step / 8) % this.chords.length;
+          const sub = step % 8;
+          const c = this.chords[bar];
 
-    // Hypnotic minor-9th waltz progression (Am9 -> Fmaj7 -> Dm9 -> E7b13)
-    const WALTZ_CHORDS = [
-      { bass: 110.0, notes: [261.63, 329.63, 392.0, 493.88], bell: 659.25 }, // Am9
-      { bass: 87.31, notes: [261.63, 329.63, 349.23, 440.0], bell: 523.25 }, // Fmaj7
-      { bass: 73.42, notes: [220.0, 261.63, 329.63, 392.0], bell: 587.33 }, // Dm9
-      { bass: 82.41, notes: [207.65, 293.66, 329.63, 392.0], bell: 493.88 }  // E7#9
+          // Syncopated bossa bass
+          if (sub === 0 || sub === 3) playSynthVoice(c.root, 0.55, 0.04, "sine", 380);
+          if (sub === 4 || sub === 7) playSynthVoice(c.fifth, 0.35, 0.03, "sine", 420);
+
+          // Bossa clave chord stabs
+          if (sub === 0 || sub === 3 || sub === 6) {
+            c.notes.forEach((n, i) => playSynthVoice(n, 0.28, 0.011, "triangle", 950, i * 0.008));
+          }
+
+          // Sparse warm lead note
+          if (sub === 2 || (sub === 5 && bar % 2 === 1)) {
+            playSynthVoice(c.lead, 0.45, 0.01, "sine", 1350);
+          }
+
+          // Soft brushed hi-hat on 8ths
+          playBrushTick(sub % 2 === 0 ? 0.007 : 0.004);
+        }
+      },
+      {
+        id: "arcade",
+        name: "Cyber Arcade",
+        stepMs: 220, // ~136 BPM 8th-note driving synthwave arpeggio
+        chords: [
+          { bass: 82.41, arp: [329.63, 392.0, 493.88, 659.25, 493.88, 392.0, 493.88, 739.99] }, // Em9
+          { bass: 65.41, arp: [261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 392.0, 587.33] }, // Cmaj9
+          { bass: 73.42, arp: [293.66, 369.99, 440.0, 587.33, 440.0, 369.99, 440.0, 659.25] }, // D6/9
+          { bass: 61.74, arp: [246.94, 293.66, 369.99, 493.88, 369.99, 293.66, 369.99, 554.37] } // Bm7
+        ],
+        playStep(step) {
+          const bar = Math.floor(step / 8) % this.chords.length;
+          const sub = step % 8;
+          const c = this.chords[bar];
+
+          // Driving octave synth bass
+          const bassFreq = sub % 2 === 0 ? c.bass : c.bass * 2;
+          playSynthVoice(bassFreq, 0.22, 0.032, "sawtooth", 440);
+
+          // Shimmering 8th-note arpeggio
+          playSynthVoice(c.arp[sub], 0.26, 0.016, "triangle", 1500);
+
+          if (sub % 2 === 1) playBrushTick(0.006);
+        }
+      },
+      {
+        id: "ragtime",
+        name: "Sunny Ragtime",
+        stepMs: 202, // ~148 BPM upbeat stride bounce
+        chords: [
+          { bass: 130.81, fifth: 196.0, notes: [329.63, 392.0, 440.0, 523.25], melody: [659.25, 587.33, 523.25, 659.25] }, // C6
+          { bass: 110.0, fifth: 164.81, notes: [277.18, 329.63, 392.0, 493.88], melody: [554.37, 659.25, 587.33, 493.88] }, // A9
+          { bass: 146.83, fifth: 220.0, notes: [349.23, 440.0, 523.25, 659.25], melody: [698.46, 659.25, 587.33, 523.25] }, // Dm9
+          { bass: 98.0, fifth: 146.83, notes: [293.66, 349.23, 440.0, 493.88], melody: [587.33, 659.25, 783.99, 587.33] }  // G13
+        ],
+        playStep(step) {
+          const bar = Math.floor(step / 8) % this.chords.length;
+          const sub = step % 8;
+          const c = this.chords[bar];
+
+          // Stride left hand: bass on 0 & 4, bright chord on 2 & 6
+          if (sub === 0) playSynthVoice(c.bass, 0.25, 0.04, "triangle", 520);
+          else if (sub === 4) playSynthVoice(c.fifth, 0.25, 0.036, "triangle", 540);
+          else if (sub === 2 || sub === 6) {
+            c.notes.forEach((n) => playSynthVoice(n, 0.18, 0.012, "triangle", 1300));
+          }
+
+          // Syncopated ragtime right-hand melody
+          if (sub === 1 || sub === 3 || sub === 5 || sub === 7) {
+            const mNote = c.melody[Math.floor(sub / 2)];
+            playSynthVoice(mNote, 0.22, 0.015, "sine", 1900);
+          }
+        }
+      }
     ];
 
-    function updateAudioButton() {
-      const found = AUDIO_MODES.find((m) => m.id === audioMode) || AUDIO_MODES[0];
-      document.getElementById("audio-btn").textContent = found.label;
+    let audioMode = localStorage.getItem("wordle_audio") || "all";
+    let currentTrackId = localStorage.getItem("wordle_track") || "waltz";
+    let audioCtx = null;
+    let noiseBuffer = null;
+    let musicTimer = null;
+    let musicStep = 0;
+
+    function getCurrentTrack() {
+      return MUSIC_TRACKS.find((t) => t.id === currentTrackId) || MUSIC_TRACKS[0];
+    }
+
+    function updateAudioControls() {
+      const modeObj = AUDIO_MODES.find((m) => m.id === audioMode) || AUDIO_MODES[0];
+      const trackObj = getCurrentTrack();
+      document.getElementById("audio-btn").textContent = modeObj.label;
+      document.getElementById("track-btn").textContent = `♪ ${trackObj.name}`;
     }
 
     function ensureAudio() {
@@ -793,17 +973,42 @@
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return null;
         audioCtx = new Ctx();
+        // Pre-build short noise buffer for soft brushed hi-hats
+        const len = Math.floor(audioCtx.sampleRate * 0.06);
+        noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
       }
       if (audioCtx.state === "suspended") {
         audioCtx.resume().catch(() => {});
       }
       if (audioMode === "all" && !musicTimer) {
-        startWaltzLoop();
+        startMusicLoop();
       }
       return audioCtx;
     }
 
-    function playSynthVoice(freq, duration, volume, type = "triangle", cutoff = 950, delay = 0) {
+    function playBrushTick(volume = 0.006) {
+      if (!audioCtx || !noiseBuffer || audioCtx.state !== "running") return;
+      const now = audioCtx.currentTime;
+      const src = audioCtx.createBufferSource();
+      src.buffer = noiseBuffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "highpass";
+      filter.frequency.setValueAtTime(5500, now);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(volume, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      src.start(now);
+    }
+
+    function playSynthVoice(freq, duration, volume, type = "triangle", cutoff = 950, delay = 0, warble = false) {
       if (!audioCtx || audioCtx.state !== "running") return;
       const now = audioCtx.currentTime + delay;
 
@@ -811,16 +1016,17 @@
       const filter = audioCtx.createBiquadFilter();
       const gain = audioCtx.createGain();
 
-      // Subtle tape-warble detune for Balatro lo-fi warmth
       osc.type = type;
       osc.frequency.setValueAtTime(freq, now);
-      osc.detune.setValueAtTime(Math.sin(now * 2.3) * 7, now);
+      if (warble) {
+        osc.detune.setValueAtTime(Math.sin(now * 2.3) * 7, now);
+      }
 
       filter.type = "lowpass";
       filter.frequency.setValueAtTime(cutoff, now);
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(volume, now + 0.035);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.025);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
       osc.connect(filter);
@@ -831,38 +1037,40 @@
       osc.stop(now + duration + 0.02);
     }
 
-    function tickWaltzMusic() {
-      if (audioMode !== "all" || document.visibilityState !== "visible") return;
-      if (!audioCtx || audioCtx.state !== "running") return;
-
-      const bar = Math.floor(musicBeat / 3) % WALTZ_CHORDS.length;
-      const beatInBar = musicBeat % 3;
-      const chord = WALTZ_CHORDS[bar];
-
-      if (beatInBar === 0) {
-        // Beat 1: warm upright-style bass + soft high chime
-        playSynthVoice(chord.bass, 1.3, 0.042, "sine", 420);
-        playSynthVoice(chord.bell, 1.1, 0.011, "sine", 1400, 0.04);
-      } else {
-        // Beats 2 & 3: gentle Rhodes chord pulse
-        chord.notes.forEach((n, idx) => {
-          playSynthVoice(n, 0.55, 0.013, "triangle", 820, idx * 0.012);
-        });
-      }
-      musicBeat++;
+    function startMusicLoop() {
+      stopMusicLoop();
+      const track = getCurrentTrack();
+      musicStep = 0;
+      musicTimer = setInterval(() => {
+        if (audioMode !== "all" || document.visibilityState !== "visible") return;
+        if (!audioCtx || audioCtx.state !== "running") return;
+        track.playStep(musicStep++);
+      }, track.stepMs);
     }
 
-    function startWaltzLoop() {
-      stopWaltzLoop();
-      // ~108 BPM waltz beat (555ms per beat)
-      musicTimer = setInterval(tickWaltzMusic, 555);
-    }
-
-    function stopWaltzLoop() {
+    function stopMusicLoop() {
       if (musicTimer) {
         clearInterval(musicTimer);
         musicTimer = null;
       }
+    }
+
+    function cycleMusicTrack() {
+      const idx = MUSIC_TRACKS.findIndex((t) => t.id === currentTrackId);
+      const next = MUSIC_TRACKS[(idx + 1) % MUSIC_TRACKS.length];
+      currentTrackId = next.id;
+      localStorage.setItem("wordle_track", currentTrackId);
+
+      // Automatically unmute music if user explicitly picks a track
+      if (audioMode !== "all") {
+        audioMode = "all";
+        localStorage.setItem("wordle_audio", audioMode);
+      }
+      updateAudioControls();
+      ensureAudio();
+      startMusicLoop();
+      playTypeSfx(3);
+      showToast(`♪ ${next.name}`);
     }
 
     function cycleAudioMode() {
@@ -870,13 +1078,13 @@
       const next = AUDIO_MODES[(idx + 1) % AUDIO_MODES.length];
       audioMode = next.id;
       localStorage.setItem("wordle_audio", audioMode);
-      updateAudioButton();
+      updateAudioControls();
 
       if (audioMode === "off") {
-        stopWaltzLoop();
+        stopMusicLoop();
       } else {
         ensureAudio();
-        if (audioMode === "sfx") stopWaltzLoop();
+        if (audioMode === "sfx") stopMusicLoop();
         playTypeSfx(2);
       }
       showToast(next.label);
@@ -901,11 +1109,17 @@
       playSynthVoice(125, 0.18, 0.055, "sawtooth", 420, 0.11);
     }
 
+    function playAcceptThudSfx() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      playSynthVoice(130, 0.12, 0.055, "sine", 420, 0);
+    }
+
     function playFlipSfx(color, colIdx) {
       const ctx = ensureAudio();
       if (!ctx) return;
       const delay = (colIdx * 115 + 160) / 1000;
-      const baseFreq = 392 + colIdx * 55; // Rising Balatro combo pitch
+      const baseFreq = 392 + colIdx * 55;
 
       if (color === "green") {
         playSynthVoice(baseFreq * 1.25, 0.24, 0.05, "triangle", 2200, delay);
@@ -917,26 +1131,42 @@
       }
     }
 
+    // Upbeat celebratory fanfare + bright chord shimmer on win
     function playWinSfx() {
       const ctx = ensureAudio();
       if (!ctx) return;
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((f, i) => {
-        playSynthVoice(f, 0.42, 0.048, "triangle", 2400, 0.65 + i * 0.085);
+      // Punchy upbeat kickoff chord right as the screen shakes
+      [261.63, 329.63, 392.0].forEach((f) => {
+        playSynthVoice(f, 0.22, 0.038, "triangle", 2000, 0.02);
+      });
+
+      // Fast ascending major-9th arpeggio
+      const run = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51];
+      run.forEach((f, i) => {
+        const t = 0.56 + i * 0.068;
+        playSynthVoice(f, 0.34, 0.052, "triangle", 2800, t);
+        playSynthVoice(f * 1.5, 0.24, 0.02, "sine", 3200, t + 0.015);
+      });
+
+      // Sparkling final major chord
+      [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f) => {
+        playSynthVoice(f, 0.65, 0.032, "sine", 3000, 0.98);
       });
     }
 
-    updateAudioButton();
+    updateAudioControls();
 
     /* =====================================================================
-       2. COLOR THEMES
+       2. COLOR THEMES (Contrast removed; Midnight fixed; 3 vibrant added)
        ===================================================================== */
     const THEMES = [
       { id: "paper", label: "Paper" },
       { id: "midnight", label: "Midnight" },
       { id: "sepia", label: "Sepia" },
       { id: "wave", label: "Wave" },
-      { id: "contrast", label: "Contrast" }
+      { id: "synthwave", label: "Synthwave" },
+      { id: "sunset", label: "Sunset" },
+      { id: "berry", label: "Berry" }
     ];
 
     const KEY_ROWS = [
@@ -982,7 +1212,6 @@
     let isSubmitting = false;
     let lastPingAt = 0;
 
-    // Animation state trackers so animations fire once without re-triggering on keystrokes
     let popCol = -1;
     let revealState = { mode: null, row: -1 };
     let winWaveState = { mode: null, row: -1 };
@@ -1045,7 +1274,6 @@
       }
     }
 
-    // Build 6x5 board with outer .tile-slot for idle card sway
     const boardEl = document.getElementById("board");
     for (let r = 0; r < 6; r++) {
       const rowEl = document.createElement("div");
@@ -1065,7 +1293,6 @@
       boardEl.appendChild(rowEl);
     }
 
-    // Build keyboard
     const kbEl = document.getElementById("keyboard");
     KEY_ROWS.forEach((row) => {
       const rowEl = document.createElement("div");
@@ -1080,6 +1307,14 @@
       });
       kbEl.appendChild(rowEl);
     });
+
+    function triggerScreenShake(intensity = "light") {
+      const shell = document.getElementById("app-shell");
+      if (!shell) return;
+      shell.classList.remove("shake-light", "shake-heavy");
+      void shell.offsetWidth;
+      shell.classList.add(intensity === "heavy" ? "shake-heavy" : "shake-light");
+    }
 
     function triggerRowShake(rowIdx) {
       playErrorSfx();
@@ -1538,6 +1773,7 @@
       colors.forEach((c, idx) => playFlipSfx(c, idx));
 
       if (won) {
+        triggerScreenShake("heavy");
         playWinSfx();
         triggerScoreBurst(pointsEarned);
         setTimeout(() => {
@@ -1546,6 +1782,8 @@
           renderUI();
         }, 720);
       } else {
+        triggerScreenShake("light");
+        playAcceptThudSfx();
         setTimeout(() => {
           if (revealState.mode === mode && revealState.row === rowIdx) {
             revealState = { mode: null, row: -1 };
@@ -1744,6 +1982,7 @@
       document.getElementById(id).classList.remove("open");
     }
 
+    document.getElementById("track-btn").addEventListener("click", cycleMusicTrack);
     document.getElementById("audio-btn").addEventListener("click", cycleAudioMode);
     document.getElementById("theme-btn").addEventListener("click", cycleTheme);
     document.getElementById("tab-daily").addEventListener("click", () => switchMode("daily"));
