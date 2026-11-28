@@ -692,7 +692,7 @@
       `;
     }
 
-    function renderUI() {
+        function renderUI() {
       document.getElementById("tab-daily").classList.toggle("active", activeMode === "daily");
       document.getElementById("tab-free").classList.toggle("active", activeMode === "free");
       document.getElementById("tab-lobby").classList.toggle("active", activeMode === "lobby");
@@ -745,9 +745,14 @@
         }
       }
 
+      const hasStreak = currentUser && currentUser.streak > 0;
+      const canRequestNewWord =
+        activeMode === "free" && (!hasStreak || st.status !== "playing");
+
       document.getElementById("share-btn").classList.toggle("visible", st.status !== "playing");
-      document.getElementById("new-word-btn").classList.toggle("visible", activeMode === "free");
+      document.getElementById("new-word-btn").classList.toggle("visible", canRequestNewWord);
     }
+
 
     function syncEndBanner() {
       if (activeMode === "lobby" && (!currentUser || !states.lobby.code)) {
@@ -943,14 +948,20 @@
       syncEndBanner();
     }
 
-    function startNewFreeGame() {
+        function startNewFreeGame() {
       if (isSubmitting) return;
+      const hasStreak = currentUser && currentUser.streak > 0;
+      if (hasStreak && states.free.status === "playing") {
+        showToast("Finish your current word first!");
+        return;
+      }
       states.free = { seed: makeSeed(), guesses: [], results: [], status: "playing", answer: null };
       currentGuess = "";
       saveLocalStates();
       renderUI();
       showToast("New word ready");
     }
+
 
     async function submitGuess() {
       const mode = activeMode;
