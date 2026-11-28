@@ -45,7 +45,7 @@ class DB:
 @contextmanager
 def get_db():
     if DATABASE_URL:
-        conn = psycopg.connect(DATABASE_URL, row_factory=dict_row)
+        conn = psycopg.connect(DATABASE_URL, row_factory=dict_row, connect_timeout=10)
         try:
             yield DB(conn, is_pg=True)
             conn.commit()
@@ -108,9 +108,16 @@ def init_db():
         )
         """,
     ]
-    with get_db() as db:
-        for ddl in tables:
-            db.execute(ddl)
+    for attempt in range(2):
+        try:
+            with get_db() as db:
+                for ddl in tables:
+                    db.execute(ddl)
+            return
+        except Exception:
+            if attempt == 1:
+                raise
+            time.sleep(1)
 
 
 init_db()
@@ -307,6 +314,13 @@ def serialize_lobby(db: DB, code: str, viewer: str) -> dict:
 @app.get("/")
 def serve_ui():
     return FileResponse(BASE_DIR / "static" / "index.html")
+
+
+@app.get("/api/ping")
+def ping():
+    with get_db() as db:
+        db.execute("SELECT 1")
+    return {"ok": True}
 
 
 @app.post("/api/auth")

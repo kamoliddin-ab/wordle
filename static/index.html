@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wordle</title>
   <style>
-    :root {
+    :root, [data-theme="paper"] {
       --bg: #f8f7f4;
       --surface: #ffffff;
       --text: #1f2328;
@@ -16,6 +16,68 @@
       --yellow: #c9b458;
       --gray: #787c7e;
       --key-bg: #e4e6eb;
+      --toast-bg: #1f2328;
+      --toast-text: #ffffff;
+    }
+
+    [data-theme="midnight"] {
+      --bg: #121316;
+      --surface: #1b1d23;
+      --text: #eceef2;
+      --muted: #8b92a0;
+      --border: #2e323c;
+      --border-active: #7d8594;
+      --green: #538d4e;
+      --yellow: #b59f3b;
+      --gray: #3a3d45;
+      --key-bg: #2a2d36;
+      --toast-bg: #eceef2;
+      --toast-text: #121316;
+    }
+
+    [data-theme="sepia"] {
+      --bg: #f3ebd9;
+      --surface: #fbf6ea;
+      --text: #3a3026;
+      --muted: #7a6b5b;
+      --border: #d6c8b0;
+      --border-active: #7a6b5b;
+      --green: #4c7c54;
+      --yellow: #c58b2a;
+      --gray: #8a7f72;
+      --key-bg: #e5d9c3;
+      --toast-bg: #3a3026;
+      --toast-text: #fbf6ea;
+    }
+
+    [data-theme="wave"] {
+      --bg: #edf2f6;
+      --surface: #ffffff;
+      --text: #16263b;
+      --muted: #5c7089;
+      --border: #c5d3e0;
+      --border-active: #3a5a7c;
+      --green: #1d5b79;
+      --yellow: #d9822b;
+      --gray: #7b8a99;
+      --key-bg: #dce5ee;
+      --toast-bg: #16263b;
+      --toast-text: #ffffff;
+    }
+
+    [data-theme="contrast"] {
+      --bg: #ffffff;
+      --surface: #f7f9fb;
+      --text: #111111;
+      --muted: #595959;
+      --border: #c2c8d0;
+      --border-active: #333333;
+      --green: #f5793a;
+      --yellow: #85c0f9;
+      --gray: #787c7e;
+      --key-bg: #e2e6ec;
+      --toast-bg: #111111;
+      --toast-text: #ffffff;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,6 +93,7 @@
       justify-content: space-between;
       padding: 12px 16px 16px;
       user-select: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     header {
@@ -44,11 +107,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     header h1 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       letter-spacing: 0.14em;
       font-weight: 800;
     }
@@ -56,16 +119,18 @@
     .top-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .pill-btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -102,7 +167,7 @@
     .mode-btn.active {
       background: var(--surface);
       color: var(--text);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
     }
 
     .subtitle {
@@ -119,8 +184,8 @@
     }
 
     .toast {
-      background: var(--text);
-      color: #fff;
+      background: var(--toast-bg);
+      color: var(--toast-text);
       padding: 5px 13px;
       border-radius: 6px;
       font-size: 0.84rem;
@@ -131,7 +196,6 @@
 
     .toast.show { opacity: 1; }
 
-    /* Lobby Panel */
     .lobby-panel {
       display: none;
       width: 100%;
@@ -252,7 +316,6 @@
     .mini-dot.yellow { background: var(--yellow); }
     .mini-dot.gray { background: var(--gray); }
 
-    /* Main 6x5 Board */
     .board-wrap {
       display: flex;
       flex-direction: column;
@@ -359,11 +422,10 @@
       font-size: 0.72rem;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.42);
+      background: rgba(0, 0, 0, 0.48);
       display: none;
       align-items: center;
       justify-content: center;
@@ -375,11 +437,13 @@
 
     .modal {
       background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 12px;
       width: 100%;
       max-width: 380px;
       padding: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
     }
 
     .modal-head {
@@ -456,6 +520,7 @@
     <div class="top-bar">
       <h1>WORDLE</h1>
       <div class="top-controls">
+        <button id="theme-btn" class="pill-btn">Theme: Paper</button>
         <button id="lb-btn" class="pill-btn">Leaderboard</button>
         <button id="account-btn" class="pill-btn">Sign In</button>
       </div>
@@ -474,10 +539,8 @@
     <div id="toast" class="toast"></div>
   </div>
 
-  <!-- Lobby Controls & Live Scoreboard -->
   <section id="lobby-panel" class="lobby-panel"></section>
 
-  <!-- Game Board -->
   <main id="board-wrap" class="board-wrap">
     <div class="board" id="board"></div>
     <div class="actions">
@@ -488,7 +551,6 @@
 
   <section class="keyboard" id="keyboard"></section>
 
-  <!-- Account / Stats Modal -->
   <div id="account-modal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
@@ -499,7 +561,6 @@
     </div>
   </div>
 
-  <!-- Leaderboard Modal -->
   <div id="lb-modal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
@@ -511,7 +572,14 @@
   </div>
 
   <script>
-    const TODAY = new Date().toLocaleDateString("en-CA");
+    const THEMES = [
+      { id: "paper", label: "Paper" },
+      { id: "midnight", label: "Midnight" },
+      { id: "sepia", label: "Sepia" },
+      { id: "wave", label: "Wave" },
+      { id: "contrast", label: "Contrast" }
+    ];
+
     const KEY_ROWS = [
       ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
       ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
@@ -519,14 +587,38 @@
     ];
     const COLOR_RANK = { gray: 1, yellow: 2, green: 3 };
 
+    let currentThemeId = localStorage.getItem("wordle_theme") || "paper";
+
+    function applyTheme(themeId, announce = false) {
+      const found = THEMES.find((t) => t.id === themeId) || THEMES[0];
+      currentThemeId = found.id;
+      document.documentElement.setAttribute("data-theme", found.id);
+      document.getElementById("theme-btn").textContent = `Theme: ${found.label}`;
+      localStorage.setItem("wordle_theme", found.id);
+      if (announce) showToast(`Theme: ${found.label}`);
+    }
+
+    function cycleTheme() {
+      const idx = THEMES.findIndex((t) => t.id === currentThemeId);
+      const next = THEMES[(idx + 1) % THEMES.length];
+      applyTheme(next.id, true);
+    }
+
+    applyTheme(currentThemeId, false);
+
+    function getToday() {
+      return new Date().toLocaleDateString("en-CA");
+    }
+
     let authToken = localStorage.getItem("wordle_token") || null;
     let currentUser = null;
     let activeMode = "daily";
     let currentGuess = "";
     let isSubmitting = false;
+    let lastPingAt = 0;
 
     let states = {
-      daily: { date: TODAY, guesses: [], results: [], status: "playing", answer: null },
+      daily: { date: getToday(), guesses: [], results: [], status: "playing", answer: null },
       free: { seed: makeSeed(), guesses: [], results: [], status: "playing", answer: null },
       lobby: { code: null, players: [], guesses: [], results: [], status: "playing", answer: null }
     };
@@ -547,7 +639,45 @@
       return h;
     }
 
-    // Build 6x5 board
+    // Wake server & Neon DB silently (debounced to once per 45s)
+    function warmUpServer(force = false) {
+      const now = Date.now();
+      if (!force && now - lastPingAt < 45000) return;
+      lastPingAt = now;
+      fetch("/api/ping", { keepalive: true }).catch(() => {});
+    }
+
+    // Single attempt with timeout
+    async function attemptFetch(url, options, timeoutMs) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    // Automatic silent retry so cold-booting DB/server never requires a second Enter press
+    async function fetchReliable(url, options = {}, showWakeNotice = true) {
+      const wakeTimer = showWakeNotice
+        ? setTimeout(() => showToast("Waking server...", true), 2000)
+        : null;
+
+      try {
+        try {
+          return await attemptFetch(url, options, 12000);
+        } catch (err) {
+          if (err.name === "AbortError" || err instanceof TypeError) {
+            return await attemptFetch(url, options, 15000);
+          }
+          throw err;
+        }
+      } finally {
+        if (wakeTimer) clearTimeout(wakeTimer);
+      }
+    }
+
     const boardEl = document.getElementById("board");
     for (let r = 0; r < 6; r++) {
       const rowEl = document.createElement("div");
@@ -561,7 +691,6 @@
       boardEl.appendChild(rowEl);
     }
 
-    // Build keyboard
     const kbEl = document.getElementById("keyboard");
     KEY_ROWS.forEach((row) => {
       const rowEl = document.createElement("div");
@@ -692,13 +821,18 @@
       `;
     }
 
-        function renderUI() {
+    function renderUI() {
+      const today = getToday();
+      if (states.daily.date !== today) {
+        states.daily = { date: today, guesses: [], results: [], status: "playing", answer: null };
+      }
+
       document.getElementById("tab-daily").classList.toggle("active", activeMode === "daily");
       document.getElementById("tab-free").classList.toggle("active", activeMode === "free");
       document.getElementById("tab-lobby").classList.toggle("active", activeMode === "lobby");
 
       const sub = document.getElementById("subtitle");
-      if (activeMode === "daily") sub.textContent = TODAY;
+      if (activeMode === "daily") sub.textContent = today;
       else if (activeMode === "free") sub.textContent = "Unlimited practice";
       else sub.textContent = states.lobby.code ? "Multiplayer race" : "Play with friends";
 
@@ -753,7 +887,6 @@
       document.getElementById("new-word-btn").classList.toggle("visible", canRequestNewWord);
     }
 
-
     function syncEndBanner() {
       if (activeMode === "lobby" && (!currentUser || !states.lobby.code)) {
         hideToast();
@@ -775,9 +908,10 @@
     }
 
     function loadLocalStates() {
+      const today = getToday();
       try {
         const d = JSON.parse(localStorage.getItem("daily_wordle_state_v1"));
-        if (d && d.date === TODAY) states.daily = d;
+        if (d && d.date === today) states.daily = d;
       } catch (_) {}
       try {
         const f = JSON.parse(localStorage.getItem("free_wordle_state_v1"));
@@ -788,7 +922,7 @@
     async function fetchMe() {
       if (!authToken) return;
       try {
-        const res = await fetch("/api/me", { headers: authHeaders() });
+        const res = await fetchReliable("/api/me", { headers: authHeaders() }, false);
         if (!res.ok) {
           authToken = null;
           localStorage.removeItem("wordle_token");
@@ -804,7 +938,7 @@
       const username = document.getElementById(userInputId).value.trim();
       const pin = document.getElementById(pinInputId).value.trim();
       try {
-        const res = await fetch("/api/auth", {
+        const res = await fetchReliable("/api/auth", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ username, pin })
@@ -829,7 +963,7 @@
           renderUI();
         }
       } catch (_) {
-        showToast("Connection error");
+        showToast("Connection error — try again");
       }
     }
 
@@ -860,7 +994,7 @@
 
     async function createLobby() {
       try {
-        const res = await fetch("/api/lobby", { method: "POST", headers: authHeaders() });
+        const res = await fetchReliable("/api/lobby", { method: "POST", headers: authHeaders() });
         const data = await res.json();
         if (!res.ok) {
           showToast(data.detail || "Could not create lobby");
@@ -871,7 +1005,7 @@
         startLobbyPolling();
         window.history.replaceState({}, "", `/?lobby=${data.code}`);
       } catch (_) {
-        showToast("Server error");
+        showToast("Server error — try again");
       }
     }
 
@@ -879,7 +1013,7 @@
       const clean = code.trim().toUpperCase();
       if (!clean) return;
       try {
-        const res = await fetch(`/api/lobby/${clean}`, { headers: authHeaders() });
+        const res = await fetchReliable(`/api/lobby/${clean}`, { headers: authHeaders() });
         const data = await res.json();
         if (!res.ok) {
           showToast(data.detail || "Lobby not found");
@@ -890,7 +1024,7 @@
         startLobbyPolling();
         window.history.replaceState({}, "", `/?lobby=${data.code}`);
       } catch (_) {
-        showToast("Server error");
+        showToast("Server error — try again");
       }
     }
 
@@ -904,13 +1038,17 @@
       lobbyPollTimer = setInterval(async () => {
         if (activeMode !== "lobby" || !states.lobby.code || !currentUser || isSubmitting) return;
         try {
-          const res = await fetch(`/api/lobby/${states.lobby.code}`, { headers: authHeaders() });
+          const res = await attemptFetch(
+            `/api/lobby/${states.lobby.code}`,
+            { headers: authHeaders() },
+            8000
+          );
           if (res.ok) {
             const data = await res.json();
             applyLobbyPayload(data);
           }
         } catch (_) {}
-      }, 2500);
+      }, 3000);
     }
 
     function stopLobbyPolling() {
@@ -948,7 +1086,7 @@
       syncEndBanner();
     }
 
-        function startNewFreeGame() {
+    function startNewFreeGame() {
       if (isSubmitting) return;
       const hasStreak = currentUser && currentUser.streak > 0;
       if (hasStreak && states.free.status === "playing") {
@@ -962,9 +1100,15 @@
       showToast("New word ready");
     }
 
-
     async function submitGuess() {
       const mode = activeMode;
+      const today = getToday();
+
+      if (mode === "daily" && states.daily.date !== today) {
+        states.daily = { date: today, guesses: [], results: [], status: "playing", answer: null };
+        renderUI();
+      }
+
       const st = states[mode];
 
       if (currentGuess.length < 5) {
@@ -975,7 +1119,7 @@
       isSubmitting = true;
       try {
         if (mode === "lobby") {
-          const res = await fetch(`/api/lobby/${st.code}/guess`, {
+          const res = await fetchReliable(`/api/lobby/${st.code}/guess`, {
             method: "POST",
             headers: authHeaders(),
             body: JSON.stringify({ guess: currentGuess })
@@ -997,13 +1141,13 @@
           return;
         }
 
-        const res = await fetch("/api/guess", {
+        const res = await fetchReliable("/api/guess", {
           method: "POST",
           headers: authHeaders(),
           body: JSON.stringify({
             guess: currentGuess,
             mode: mode,
-            date: mode === "daily" ? TODAY : null,
+            date: mode === "daily" ? today : null,
             seed: mode === "free" ? st.seed : null,
             turn: st.guesses.length + 1
           })
@@ -1040,7 +1184,7 @@
           showToast(`Solved! +${data.points_earned} pts`, true);
         }
       } catch (_) {
-        showToast("Server error — check connection");
+        showToast("Connection error — press Enter again");
       } finally {
         isSubmitting = false;
       }
@@ -1058,6 +1202,7 @@
         renderUI();
       } else if (/^[A-Z]$/.test(key) && currentGuess.length < 5) {
         currentGuess += key.toLowerCase();
+        if (currentGuess.length === 1) warmUpServer();
         renderUI();
       }
     }
@@ -1098,7 +1243,7 @@
       document.getElementById("lb-modal").classList.add("open");
 
       try {
-        const res = await fetch("/api/leaderboard");
+        const res = await fetchReliable("/api/leaderboard", {}, false);
         const data = await res.json();
         if (!data.leaderboard.length) {
           body.innerHTML = `<p style="font-size:0.84rem;color:var(--muted)">No scores yet. Sign in and solve a word!</p>`;
@@ -1123,12 +1268,23 @@
       document.getElementById(id).classList.remove("open");
     }
 
+    document.getElementById("theme-btn").addEventListener("click", cycleTheme);
     document.getElementById("tab-daily").addEventListener("click", () => switchMode("daily"));
     document.getElementById("tab-free").addEventListener("click", () => switchMode("free"));
     document.getElementById("tab-lobby").addEventListener("click", () => switchMode("lobby"));
     document.getElementById("new-word-btn").addEventListener("click", startNewFreeGame);
     document.getElementById("account-btn").addEventListener("click", openAccountModal);
     document.getElementById("lb-btn").addEventListener("click", openLeaderboardModal);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") warmUpServer();
+    });
+    window.addEventListener("focus", () => warmUpServer());
+
+    // Keep Neon DB warm while user is actively viewing the page thinking between guesses
+    setInterval(() => {
+      if (document.visibilityState === "visible") warmUpServer(true);
+    }, 210000);
 
     document.addEventListener("keydown", (e) => {
       if (e.target.tagName === "INPUT") return;
@@ -1142,7 +1298,7 @@
       const score = st.status === "won" ? st.guesses.length : "X";
       const label =
         activeMode === "daily"
-          ? TODAY
+          ? getToday()
           : activeMode === "lobby"
           ? `Lobby ${st.code}`
           : "(Free Play)";
@@ -1155,6 +1311,7 @@
     });
 
     async function boot() {
+      warmUpServer(true);
       loadLocalStates();
       await fetchMe();
 
